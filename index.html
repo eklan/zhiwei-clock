@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-order-note">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-order-edit">
 </head>
 <body>
 
@@ -297,10 +297,21 @@
           <label for="os-date">選擇日期</label>
           <input id="os-date" type="date" data-change="fetchOrderStats">
         </div>
+        <!-- 外送／外帶／內用／自取各幾單（有資料才顯示，見 order-stats.js） -->
+        <div id="os-types" class="or-sum os-types" style="display: none;"></div>
         <div class="or-head"><span>品項</span><span>數量</span><span>金額</span></div>
         <div id="os-list">查詢中...</div>
         <div class="submit-bar">
           <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
+        </div>
+      </div>
+
+      <!-- 修改點單視圖（店長）：點單紀錄選的那一天每張訂單，可以刪除整張或修改品項（見 order-modify.js） -->
+      <div id="order-modify-view" class="sub-card has-submit-bar" style="display: none;">
+        <div id="om-title" class="om-title"></div>
+        <div id="om-list"></div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showOrderEntry">返回點單紀錄</button>
         </div>
       </div>
 
@@ -310,14 +321,21 @@
         <div id="oe-form" style="display: none;">
           <div class="form-group" style="margin-top: 0;">
             <label for="oe-date">選擇日期</label>
-            <input id="oe-date" type="date">
+            <div class="pr-date-row or-date-row">
+              <input id="oe-date" type="date">
+              <!-- 後台回報 canModify 才顯示（見 order-entry.js、order-modify.js） -->
+              <button id="oe-modify-btn" type="button" class="pr-export-btn or-modify-btn" data-click="showOrderModify" style="display: none;">修改本日點單</button>
+            </div>
           </div>
           <div class="form-group">
             <label>訂單類型</label>
             <div id="oe-types" class="or-types"></div>
           </div>
-          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「暫存」先把這張訂單存在手機（2 小時），按「全部送出」才會寫進資料表。</div>
+          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價；清單沒有的按「＋單點其他」。按「暫存」先把這張訂單存在手機（2 小時），按「全部送出」才會寫進資料表。</div>
           <div id="oe-rows"></div>
+          <!-- 單點其他：按「＋」新增一組「品名｜單價｜數量」 -->
+          <div id="oe-customs"></div>
+          <div id="oe-custom-add"></div>
           <!-- 備註：有填才寫進點單紀錄的 description；後台回報支援（noteMaxLength）才顯示 -->
           <textarea id="oe-note" class="or-note" rows="2" placeholder="備註：" aria-label="備註" style="display: none;"></textarea>
           <div class="or-entry-total"><span>合計</span><span id="oe-total">$0</span></div>
@@ -629,21 +647,22 @@
   </div>
 
   <script src="js/config.js?v=20261211-csp"></script>
-  <script src="js/common.js?v=20261219-date-calendar"></script>
+  <script src="js/common.js?v=20261220-order-edit"></script>
   <script src="js/clock.js?v=20261212-stay-on-page"></script>
   <script src="js/leave.js?v=20261212-overtime-type"></script>
   <script src="js/salary.js?v=20261212-staff"></script>
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
-  <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261220-order-note"></script>
+  <script src="js/order-stats.js?v=20261220-order-edit"></script>
+  <script src="js/order-entry.js?v=20261220-order-edit"></script>
+  <script src="js/order-modify.js?v=20261220-order-edit"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>
   <script src="js/export_xlsx.js?v=20261212-records"></script>
   <script src="js/records.js?v=20261212-pc-export"></script>
   <script src="js/rules.js?v=20261211-csp"></script>
-  <script src="js/events.js?v=20261220-order-draft"></script>
+  <script src="js/events.js?v=20261220-order-edit"></script>
   <script src="js/main.js?v=20261212-records"></script>
 </body>
 </html>

@@ -135,6 +135,7 @@ function hideAllViews() {
   document.getElementById("petty-report-view").style.display = "none";
   document.getElementById("order-stats-view").style.display = "none";
   document.getElementById("order-entry-view").style.display = "none";
+  document.getElementById("order-modify-view").style.display = "none";
 }
 
 function showHomeMenu() {

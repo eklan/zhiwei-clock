@@ -308,6 +308,38 @@ body {
   font-size: 16px; font-weight: 600; font-family: inherit;
 }
 .or-name-input::placeholder { font-weight: 400; } /* 和「單價」一樣的灰色提示字 */
+/* 單點其他：每一組「垃圾桶｜品名｜單價｜數量」，下面是「＋單點其他」 */
+.or-custom-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px 64px; gap: 6px; margin-bottom: 6px; }
+.or-custom-row .or-custom-delete { width: 36px; height: auto; min-height: 40px; }
+.or-custom-add { margin-top: 0; }
+/* 數字欄不要上下箭頭（窄欄位會擋住數字） */
+.or-custom-row input[type="number"], .om-line input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.or-custom-row input[type="number"]::-webkit-inner-spin-button, .or-custom-row input[type="number"]::-webkit-outer-spin-button,
+.om-line input[type="number"]::-webkit-inner-spin-button, .om-line input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* 點單紀錄：日期右邊「修改本日點單」 */
+.or-date-row input[type="date"] { flex: 1; min-width: 0; }
+.or-modify-btn { background: #ff922b; }
+/* 點單統計：日期下面的訂單類型 */
+.os-types { margin: 0 0 12px; }
+/* 修改點單：每張「垃圾桶｜訂單資訊｜筆」，按筆後下面多一塊修改欄 */
+.om-title { font-size: 17px; font-weight: 700; text-align: left; margin-bottom: 8px; }
+.om-head { display: flex; justify-content: space-between; padding: 8px 10px; background: #f1f3f5; border-radius: 8px 8px 0 0; font-weight: 700; font-size: 14px; }
+.om-order { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 4px; border-bottom: 1px solid #e9ecef; text-align: left; }
+.om-order.is-editing { background: #f8fbff; border: 2px solid #0d6efd; border-radius: 10px; margin: 6px 0; padding: 8px 6px; }
+.om-icon-btn {
+  flex: none; width: 36px; height: 36px; padding: 0; border: none; border-radius: 8px;
+  background: transparent; color: #495057; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.om-icon-btn:active, .om-icon-btn:hover { background: #e7f1ff; color: #0d6efd; }
+.om-icon-btn.is-danger { color: #e03131; }
+.om-icon-btn.is-danger:active, .om-icon-btn.is-danger:hover { background: #fff5f5; color: #c92a2a; }
+.om-icon-btn:disabled { opacity: 0.35; cursor: default; }
+.om-edit { flex-basis: 100%; padding-top: 4px; }
+.om-line { display: grid; grid-template-columns: minmax(0, 1fr) 72px 60px; gap: 6px; margin-bottom: 6px; }
+.om-line-head { font-size: 12px; color: #6c757d; margin-bottom: 2px; }
+.om-line-head span:not(:first-child) { text-align: center; }
+.om-edit-hint { font-size: 12px; color: #6c757d; margin: 2px 0 8px; }
 /* 輸入清除／暫存／全部送出、返回首頁：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
 #order-entry-view { margin-bottom: 150px; }
 .or-entry-bar {
@@ -321,7 +353,7 @@ body {
 .or-entry-bar-row { display: flex; gap: 8px; margin-bottom: 8px; }
 .or-entry-bar-row .btn-clock { width: auto; flex: 1 0 auto; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
 @media (max-width: 360px) { .or-entry-bar-row .btn-clock { font-size: 14px; padding-left: 6px; padding-right: 6px; } } /* 窄手機三顆才放得下 */
-/* 輸入清除：和暫存清單的「刪除」一樣（白底紅字紅框） */
+/* 輸入清除：白底紅字紅框 */
 .or-entry-bar .or-clear-btn { background: #fff; color: #e03131; border: 1px solid #ffa8a8; }
 .or-entry-bar .or-clear-btn:active { background: #fff5f5; }
 /* 暫存：和下面「暫存中」清單的標題列一樣（黃底咖啡字） */
@@ -341,7 +373,13 @@ body {
   border: 1px solid #ced4da; border-radius: 8px; font-size: 16px; font-family: inherit; color: #212529;
   background: #fff; resize: vertical; min-height: 64px;
 }
-.or-draft-delete { flex-shrink: 0; padding: 6px 10px; border: 1px solid #ffa8a8; border-radius: 8px; background: #fff; color: #e03131; font-size: 13px; font-family: inherit; cursor: pointer; }
+/* 暫存清單最前面的垃圾桶 */
+.or-draft-delete {
+  flex: none; width: 36px; height: 36px; padding: 0; border: none; border-radius: 8px;
+  background: transparent; color: #e03131; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.or-draft-delete:active, .or-draft-delete:hover { background: #fff5f5; }
 .or-drafts-note { padding: 8px 10px; border-top: 1px solid #ffe8a1; font-size: 13px; color: #5c3c00; }
 .or-qty {
   display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 4px;
