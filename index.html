@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-order-draft">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-order-tweaks">
 </head>
 <body>
 
@@ -299,11 +299,11 @@
           <div id="oe-drafts" class="or-drafts" style="display: none;"></div>
           <div class="or-entry-bar">
             <div id="oe-flash" class="or-flash" style="display: none;" role="status"></div>
-            <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
             <div class="or-entry-bar-row">
-              <button id="oe-clear" class="btn-clock btn-gray" data-click="clearOrderEntries">輸入清除</button>
-              <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部保存</button>
+              <button id="oe-clear" class="btn-clock or-clear-btn" data-click="clearOrderEntries">輸入清除</button>
+              <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
             </div>
+            <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部保存</button>
           </div>
         </div>
         <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
@@ -603,7 +603,7 @@
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261220-order-draft"></script>
+  <script src="js/order-entry.js?v=20261220-order-tweaks"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>

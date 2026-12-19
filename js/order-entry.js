@@ -4,7 +4,7 @@
 // 「單點其他」（後台標 custom）的品項按鈕換成輸入框，可以自己打品項名稱。
 // 畫面下方固定三個按鈕：
 //   送出紀錄：把這張訂單暫存在手機（cookie，2 小時內沒有再動就清掉），清空輸入準備下一張
-//   輸入清除：清空目前輸入的數量、單價、名稱和訂單類型（已暫存的訂單不動）
+//   輸入清除：清空目前輸入的數量、單價、名稱，訂單類型回到外帶（已暫存的訂單不動）
 //   全部保存：把暫存的訂單一次送到後台，寫進「點單紀錄」「點單詳細紀錄」
 // 權限、檢查、單價都在後台（orders.gs），這裡只負責畫面、暫存和顯示合計。查看統計在「點單統計」（order-stats.js）。
 
@@ -12,6 +12,7 @@ let oeLoadSeq = 0;
 let oeMenu = [];       // 輸入區的品項（後台 MENU：itemId、name、price、custom；時價的 price 是 null）
 let oeTypes = [];      // 訂單類型 [{ code, label }]
 let oeType = "";       // 選了哪個訂單類型
+const OE_DEFAULT_TYPE = "S2"; // 預設外帶（一開始和每次清空後）
 let oeFlashTimer = null;
 
 // ---------- 暫存（cookie）
@@ -206,8 +207,13 @@ function renderOrderTypes(types) {
       `<button type="button" class="or-type-btn" data-click="selectOrderType" data-arg="${escapeHtml(t.code)}">${escapeHtml(t.label)}</button>`
     ).join("");
   }
-  if (!oeTypes.some(t => t.code === oeType)) oeType = "";
+  if (!oeTypes.some(t => t.code === oeType)) oeType = defaultOrderType();
   selectOrderType(oeType);
+}
+
+// 預設的訂單類型：外帶（MENU 沒有 S2 就不選）
+function defaultOrderType() {
+  return oeTypes.some(t => t.code === OE_DEFAULT_TYPE) ? OE_DEFAULT_TYPE : "";
 }
 
 function selectOrderType(code) {
@@ -339,7 +345,7 @@ function clearOrderEntries() {
     input.value = "";
     input.dataset.lastValid = "";
   });
-  selectOrderType("");
+  selectOrderType(defaultOrderType());
   updateOrderTotal();
 }
 
