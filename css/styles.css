@@ -117,7 +117,8 @@ body {
 }
 .submit-bar .btn-clock { margin: 0; }
 /* 返回首頁在左、送出在右；只有一顆按鈕時佔滿整行 */
-.submit-bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.submit-bar { display: grid; grid-template-columns: minmax(max-content, 1fr) 2fr; gap: 8px; }
+.submit-bar .btn-gray { white-space: nowrap; padding-left: 12px; padding-right: 12px; } /* 「返回員工專區」不換行 */
 .submit-bar > :only-child { grid-column: 1 / -1; }
 
 .form-group { text-align: left; margin: 12px 0; }

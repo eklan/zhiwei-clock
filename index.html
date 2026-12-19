@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-home-bar">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-home-bar2">
 </head>
 <body>
 
@@ -98,7 +98,6 @@
 
       <!-- 補卡申請表單 -->
       <div id="missed-clock-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
         <h4 style="margin-top:0;">補卡申請</h4>
         <div class="form-group">
           <label for="mc-date">補卡日期</label>
@@ -120,21 +119,23 @@
           <textarea id="mc-reason" placeholder="例：忘記打卡"></textarea>
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
           <button class="btn-clock btn-blue" data-click="submitMissedClock">送出補卡申請</button>
         </div>
       </div>
 
       <!-- 今日出勤看板視圖 -->
-      <div id="attendance-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="attendance-view" class="sub-card has-submit-bar" style="display: none;">
         <h4 style="margin-top:0;">今日門市出勤動態</h4>
         <div id="attendance-list">讀取中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>
 
       <!-- 打卡紀錄視圖 -->
-      <div id="records-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
-        <button id="records-export-btn" class="btn-clock btn-teal" data-click="exportClockRecords" disabled>📥 匯出此月報表（Excel）</button>
+      <div id="records-view" class="sub-card has-submit-bar" style="display: none;">
+        <button id="records-export-btn" class="btn-clock btn-teal btn-top" data-click="exportClockRecords" disabled>📥 匯出此月報表（Excel）</button>
         <div class="form-group" id="records-staff-group" style="display: none; margin-top: 0;">
           <label for="records-staff-select">選擇員工</label>
           <select id="records-staff-select" data-change="fetchClockRecords"></select>
@@ -145,11 +146,13 @@
         </div>
         <div id="records-summary" class="records-summary"></div>
         <div id="records-list">查詢中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>
 
       <!-- 請假表單 -->
       <div id="leave-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
         <h4 style="margin-top:0;">請假申請</h4>
         <div class="form-group">
           <label for="leave-mode">請假範圍</label>
@@ -189,13 +192,13 @@
           <textarea id="leave-reason" placeholder="請輸入請假原因"></textarea>
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
           <button class="btn-clock btn-blue" data-click="submitLeave">送出請假申請</button>
         </div>
       </div>
 
       <!-- 加班申請表單 -->
       <div id="overtime-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
         <h4 style="margin-top:0;">加班申請</h4>
         <div class="form-group">
           <label for="overtime-date">加班日期</label>
@@ -222,20 +225,22 @@
           <textarea id="overtime-reason" placeholder="例如：協助備料、請假代班"></textarea>
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
           <button class="btn-clock btn-teal" data-click="submitOvertime">送出加班申請</button>
         </div>
       </div>
 
       <!-- 特休視圖 -->
-      <div id="annual-leave-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="annual-leave-view" class="sub-card has-submit-bar" style="display: none;">
         <h4>我的特休</h4>
         <p id="annual-leave-result">查詢中...</p>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div> 
 
       <!-- 薪資表視圖 -->
-      <div id="salary-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="salary-view" class="sub-card has-submit-bar" style="display: none;">
         <div class="form-group" id="salary-staff-group" style="display: none; margin-bottom: 15px;">
           <label for="salary-staff-select">選擇員工</label>
           <select id="salary-staff-select" data-change="fetchSalaryData"></select>
@@ -245,12 +250,17 @@
           <select id="salary-month-select" data-change="fetchSalaryData"></select>
         </div>
         <div id="salary-result">查詢中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>
           
       <!-- 主管審核視圖 -->
-      <div id="leave-review-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="leave-review-view" class="sub-card has-submit-bar" style="display: none;">
         <div id="leave-review-list">讀取中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>  
 
       <!-- 買菜金記帳視圖：每個區塊是一筆（分類、金額、備註），可新增、刪除，一次送出 -->
