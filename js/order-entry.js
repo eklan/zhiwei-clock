@@ -303,7 +303,7 @@ function addOrderCustomRow(itemId) {
     <button type="button" class="pc-row-delete or-custom-delete" data-click="removeOrderCustomRow" data-arg="${rowId}" aria-label="刪除這一組" title="刪除這一組">${OE_TRASH_SVG}</button>
     <input class="or-name-input or-custom-name" type="text" maxlength="30" autocomplete="off" placeholder="品名" aria-label="品名">
     <input class="or-price or-custom-price" type="number" inputmode="numeric" min="0" max="99999" step="1" autocomplete="off" placeholder="單價" aria-label="單價">
-    <input class="or-qty or-custom-qty" type="number" inputmode="numeric" min="0" max="999" step="1" autocomplete="off" placeholder="數量" aria-label="數量">`;
+    <input class="or-qty or-custom-qty" type="number" inputmode="numeric" min="0" max="999" step="1" autocomplete="off" placeholder="0" aria-label="數量">`;
   document.getElementById("oe-customs").appendChild(row);
   row.querySelector(".or-custom-name").focus();
 }

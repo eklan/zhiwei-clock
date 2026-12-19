@@ -1,6 +1,8 @@
 // 修改本日點單（只有店長；後台 orderRecords 回傳 canModify 才在「點單紀錄」的日期旁邊顯示按鈕）。
 // 列出「點單紀錄」選的那一天每一張訂單：最前面垃圾桶（刪除整張）、中間訂單資訊（和暫存清單一樣）、最後面筆（修改）。
 // 按筆之後，每個品項變成一組「品項名稱｜單價｜數量」（帶入原本的 item_name、price、count），數量改成 0 就刪掉那個品項。
+// 品項名稱只有「單點其他」可以改（後台列出時 nameEditable: true），其他品項的名稱欄鎖住。
+// 修改、刪除前用自己的確認視窗（標題「確認修改」「確認刪除」）。
 // 修改、刪除時一起帶畫面上看到的內容，有人剛改過後台會擋下；成功或失敗後台都回傳那一天最新的訂單（見 orders.gs）。
 
 let omDate = "";         // 正在看哪一天（yyyy-MM-dd）
@@ -102,7 +104,8 @@ function omEditorHtml(o) {
       <div class="om-line om-line-head"><span>品項名稱</span><span>單價</span><span>數量</span></div>
       ${o.items.map(it => `
         <div class="om-line">
-          <input class="or-name-input om-name" type="text" maxlength="${OM_MAX_NAME}" autocomplete="off" value="${escapeHtml(it.name)}" placeholder="品名" aria-label="品項名稱">
+          <input class="or-name-input om-name${it.nameEditable === true ? "" : " is-locked"}" type="text" maxlength="${OM_MAX_NAME}" autocomplete="off"
+                 value="${escapeHtml(it.name)}" placeholder="品名" aria-label="品項名稱"${it.nameEditable === true ? "" : ' readonly tabindex="-1" title="只有單點其他可以改品名"'}>
           <input class="or-price om-price" type="number" inputmode="numeric" min="0" max="${OM_MAX_PRICE}" step="1" autocomplete="off"
                  value="${escapeHtml(String(it.price))}" data-last-valid="${escapeHtml(String(it.price))}" aria-label="${escapeHtml(it.name)} 單價">
           <input class="or-qty om-count" type="number" inputmode="numeric" min="0" max="${OM_MAX_COUNT}" step="1" autocomplete="off"
@@ -110,8 +113,8 @@ function omEditorHtml(o) {
         </div>`).join("")}
       <div class="om-edit-hint">數量改成 0 就會刪掉那個品項；要刪除整張訂單請按左邊的垃圾桶。</div>
       <div class="pr-edit-actions">
-        <button type="button" class="btn-clock btn-gray" data-click="cancelOrderModifyEdit">取消</button>
-        <button type="button" class="btn-clock btn-blue" data-click="submitOrderModifyEdit" data-arg="${escapeHtml(o.orderId)}">送出修改</button>
+        <button type="button" class="btn-clock btn-outline" data-click="cancelOrderModifyEdit">取消</button>
+        <button type="button" class="btn-clock om-submit-btn" data-click="submitOrderModifyEdit" data-arg="${escapeHtml(o.orderId)}">送出修改</button>
       </div>
     </div>`;
 }
@@ -133,7 +136,10 @@ function readOrderModifyLines(order) {
   if (rows.length !== order.items.length) return { problem: "畫面和資料對不起來，請重新整理後再試" };
   const lines = [];
   for (let k = 0; k < rows.length; k++) {
-    const name = rows[k].querySelector(".om-name").value.replace(/[\u0000-\u001f\u007f]/g, "").trim();
+    // 不能改名的品項一律用原本的名稱
+    const name = order.items[k].nameEditable === true
+      ? rows[k].querySelector(".om-name").value.replace(/[\u0000-\u001f\u007f]/g, "").trim()
+      : order.items[k].name;
     const priceText = rows[k].querySelector(".om-price").value.trim();
     const countText = rows[k].querySelector(".om-count").value.trim();
     const label = `第 ${k + 1} 個品項`;
@@ -157,14 +163,15 @@ async function submitOrderModifyEdit(orderId) {
     showCustomAlert("提示", read.problem, false, true);
     return;
   }
-  const lineText = (name, price, count) => `${name} $${price.toLocaleString()} ×${count}`;
+  // 確認視窗用 HTML：修改後的品項用粗體（名稱都先 escapeHtml）
+  const lineText = (name, price, count) => `${escapeHtml(name)} $${price.toLocaleString()} ×${count}`;
   const changes = [];
   read.lines.forEach((l, k) => {
     const it = order.items[k];
     if (l.name === it.name && l.price === it.price && l.count === it.count) return;
     changes.push(l.count === 0
-      ? `刪除：${lineText(it.name, it.price, it.count)}`
-      : `${lineText(it.name, it.price, it.count)}\n　→ ${lineText(l.name, l.price, l.count)}`);
+      ? `<b>刪除</b>：${lineText(it.name, it.price, it.count)}`
+      : `${lineText(it.name, it.price, it.count)}\n　→ <b>${lineText(l.name, l.price, l.count)}</b>`);
   });
   if (!changes.length) {
     cancelOrderModifyEdit();
@@ -172,7 +179,8 @@ async function submitOrderModifyEdit(orderId) {
   }
   const newTotal = read.lines.reduce((sum, l) => sum + l.price * l.count, 0);
   const title = `${order.orderName}　${order.time}　${order.typeLabel}`;
-  if (!confirm(`確定要修改這張訂單嗎？\n\n${title}\n${changes.join("\n")}\n\n金額：$${order.total.toLocaleString()} → $${newTotal.toLocaleString()}`)) {
+  if (!await showCustomConfirm("確認修改",
+    `確定要修改這張訂單嗎？\n\n${escapeHtml(title)}\n${changes.join("\n")}\n\n金額：$${order.total.toLocaleString()} → <b>$${newTotal.toLocaleString()}</b>`, "確定修改", { html: true })) {
     return;
   }
 
@@ -199,7 +207,10 @@ async function deleteOrderModify(orderId) {
 
   const items = order.items.map(it => `${it.name} ×${it.count}`).join("、");
   const title = `${omDayLabel(omDate)} ${order.orderName}　${order.time}　${order.typeLabel}　$${order.total.toLocaleString()}`;
-  if (!confirm(`確定要刪除這張訂單嗎？\n\n${title}\n${items}\n\n刪除後無法復原。`)) return;
+  // 點單內容放在黃底咖啡字的框裡（和暫存清單一樣），「確定刪除」用紅色按鈕
+  if (!await showCustomConfirm("確認刪除",
+    `確定要刪除這張訂單嗎？<div class="confirm-order">${escapeHtml(title)}\n${escapeHtml(items)}</div>刪除後無法復原。`,
+    "確定刪除", { html: true, danger: true })) return;
 
   const outcome = await sendOrderModifyChange({
     action: "orderRecordDelete",

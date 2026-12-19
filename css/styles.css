@@ -339,6 +339,10 @@ body {
 .om-line { display: grid; grid-template-columns: minmax(0, 1fr) 72px 60px; gap: 6px; margin-bottom: 6px; }
 .om-line-head { font-size: 12px; color: #6c757d; margin-bottom: 2px; }
 .om-line-head span:not(:first-child) { text-align: center; }
+.om-line .om-name.is-locked { background: #f1f3f5; border-color: #dee2e6; color: #495057; } /* 只有單點其他可以改品名 */
+/* 送出修改：和「暫存」按鈕一樣黃底咖啡字 */
+.om-edit .om-submit-btn { background: #ffec99; color: #5c3c00; border: 1px solid #5c3c00; }
+.om-edit .om-submit-btn:active { background: #ffe066; }
 .om-edit-hint { font-size: 12px; color: #6c757d; margin: 2px 0 8px; }
 /* 輸入清除／暫存／全部送出、返回首頁：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
 #order-entry-view { margin-bottom: 150px; }
@@ -392,3 +396,19 @@ body {
 }
 .or-minus-btn:active { background: #e9ecef; }
 #oe-submit { margin-top: 10px; }
+
+/* 確認視窗（showCustomConfirm）：和提示視窗一樣的樣子，多一顆「取消」 */
+.confirm-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; z-index: 1000; }
+.confirm-box { background: #fff; padding: 20px; border-radius: 12px; width: 85%; max-width: 340px; max-height: 80vh; overflow-y: auto; }
+.confirm-title { margin: 0; color: #333; font-size: 18px; text-align: center; }
+.confirm-msg { font-size: 15px; color: #555; white-space: pre-line; margin: 15px 0; line-height: 1.5; text-align: left; word-break: break-all; }
+.confirm-actions { display: flex; gap: 8px; }
+.confirm-actions .btn-clock { margin: 0; padding: 10px; }
+.confirm-msg b { color: #212529; }
+/* 刪除確認裡的點單內容：和暫存清單一樣黃底咖啡字 */
+.confirm-order { margin: 10px 0; padding: 10px; border: 1px solid #ffe066; border-radius: 8px; background: #fff9db; color: #5c3c00; font-weight: 600; }
+/* 外框樣式（取消）：白底、灰框灰字 */
+.btn-outline { background-color: #fff; color: #495057; border: 1px solid #adb5bd; }
+.btn-outline:active { background-color: #f1f3f5; }
+.btn-danger { background-color: #e03131; }
+.btn-danger:active { background-color: #c92a2a; }
