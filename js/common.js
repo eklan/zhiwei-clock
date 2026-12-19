@@ -31,6 +31,14 @@ function gasFetch(url) {
 // 把文字裡的 HTML 特殊符號轉成一般文字。
 // 後台回傳的資料（員工填的原因、備註、LINE 名稱等）要放進 innerHTML 前一律先經過這裡，
 // 否則有人在欄位裡填 <img onerror=...> 這類內容，就會在別人（例如店長）的畫面上執行。
+// 日曆選日期（<input type="date">，和加班申請一樣）：最多選到今天（台北時間），
+// selected 是後台回傳查的是哪一天（yyyy-MM-dd），沒有就用今天
+function setDateInput(input, selected) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
+  input.max = today;
+  input.value = selected || today;
+}
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")

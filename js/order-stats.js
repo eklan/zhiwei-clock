@@ -1,4 +1,4 @@
-// 點單統計：所有人都看得到。上方選日期（有資料的日期和今天，只到今天），下面列出那一天每個品項的
+// 點單統計：所有人都看得到。上方用日曆選日期（只到今天），下面列出那一天每個品項的
 // 數量和金額（「點單詳細紀錄」依 item_name 加總），接著總便當數（item_id 6～23、36）、總羹數（item_id 1～4）的
 // 數量和金額，最後一列是該日總金額；表格下面是外送／外帶／內用／自取各幾單（「點單紀錄」的 type）。
 // 店長輸入數量在另一個功能「點單紀錄」（order-entry.js）。計算都在後台（orders.gs），這裡只負責畫面。
@@ -13,7 +13,7 @@ function showOrderStats() {
 }
 
 async function fetchOrderStats() {
-  const date = document.getElementById("os-date-select").value;
+  const date = document.getElementById("os-date").value;
   const seq = ++osRequestSeq;
   const list = document.getElementById("os-list");
   list.innerText = "查詢中...";
@@ -25,7 +25,7 @@ async function fetchOrderStats() {
       list.innerText = result.error;
       return;
     }
-    fillOrderDateSelect(document.getElementById("os-date-select"), result.data.dates, result.data.date);
+    setDateInput(document.getElementById("os-date"), result.data.date);
     renderOrderStats(result.data);
   } catch (error) {
     if (seq !== osRequestSeq) return;
@@ -77,19 +77,4 @@ async function fetchOrderRecordsData(date) {
 function isOrderRecordsData(result) {
   return !!(result && result.date && Array.isArray(result.dates) && Array.isArray(result.items) &&
     typeof result.totalAmount === "number" && Array.isArray(result.orderTypes) && Array.isArray(result.summaries));
-}
-
-// 日期下拉選單：後台回傳的日期（含今天，新的在前），顯示成「2026/12/19 (六)」
-function fillOrderDateSelect(select, dates, selected) {
-  const current = [...select.options].map(option => option.value).join();
-  if (current !== dates.join()) {
-    select.innerHTML = "";
-    dates.forEach(date => {
-      const option = document.createElement("option");
-      option.value = date;
-      option.textContent = prDayLabel(date);
-      select.appendChild(option);
-    });
-  }
-  select.value = selected;
 }

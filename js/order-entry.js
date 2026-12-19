@@ -1,5 +1,5 @@
 // 點單紀錄（只有店長看得到，見 role.js）：一次送出就是一張訂單。
-// 上方選日期（有資料的日期和今天）和訂單類型（外送／外帶／內用／自取，MENU 的 S1～S4），
+// 上方用日曆選日期（只到今天）和訂單類型（外送／外帶／內用／自取，MENU 的 S1～S4），
 // MENU 每個品項一行「品項按鈕（+1）｜數量｜−（-1）」，時價品項（MENU 沒寫單價）多一格單價。
 // 按「送出紀錄」在「點單紀錄」新增一張訂單、「點單詳細紀錄」新增每個品項。查看統計在「點單統計」（order-stats.js）。
 // 權限、檢查、單價都在後台（orders.gs），這裡只負責畫面和顯示合計。
@@ -26,7 +26,7 @@ function setOrderEntryEnabled(enabled) {
 
 // 讀 MENU、訂單類型和日期清單（每次進來都重新讀，MENU 有改就會更新）
 async function loadOrderEntry() {
-  const select = document.getElementById("oe-date-select");
+  const dateInput = document.getElementById("oe-date");
   const status = document.getElementById("oe-status");
   const form = document.getElementById("oe-form");
   const seq = ++oeLoadSeq;
@@ -37,7 +37,7 @@ async function loadOrderEntry() {
   }
 
   try {
-    const result = await fetchOrderRecordsData(select.value);
+    const result = await fetchOrderRecordsData(dateInput.value);
     if (seq !== oeLoadSeq) return;
     if (result.error) {
       status.innerText = result.error;
@@ -53,7 +53,7 @@ async function loadOrderEntry() {
       form.style.display = "none";
       return;
     }
-    fillOrderDateSelect(select, data.dates, data.date);
+    setDateInput(dateInput, data.date);
     renderOrderTypes(data.types);
     renderOrderEntry(data.menu);
     status.style.display = "none";
@@ -212,8 +212,7 @@ async function submitOrderRecords() {
   if (!oeMenu.length || isSubmitting) return;
   await closeKeyboard(); // 數字鍵盤會擋住提示和確認視窗
 
-  const select = document.getElementById("oe-date-select");
-  const date = select.value;
+  const date = document.getElementById("oe-date").value;
   if (!date) {
     showCustomAlert("提示", "請選擇日期", false, true);
     return;
@@ -252,6 +251,5 @@ async function submitOrderRecords() {
   if (!result) return; // 失敗原因已經顯示，輸入的數字保留
 
   clearOrderEntries();
-  if (Array.isArray(result.dates)) fillOrderDateSelect(select, result.dates, date);
   showCustomAlert("送出成功", `${result.orderName || ""} ${summary}`.trim(), true, false);
 }
