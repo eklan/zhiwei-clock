@@ -14,9 +14,10 @@ let oeTypes = [];      // 訂單類型 [{ code, label }]
 let oeType = "";       // 選了哪個訂單類型
 const OE_DEFAULT_TYPE = "S2"; // 預設外帶（一開始和每次清空後）
 let oeFlashTimer = null;
+let oeNoteMax = 0;     // 備註最多幾個字；0 = 後台還不支援備註（不顯示備註欄）
 
 // ---------- 暫存（cookie）
-// 每張暫存的訂單：{ d: 日期, t: "HHmmss", k: 4 碼代碼, y: 類型, i: [[itemId, qty, price?, name?]] }
+// 每張暫存的訂單：{ d: 日期, t: "HHmmss", k: 4 碼代碼, y: 類型, n?: 備註, i: [[itemId, qty, price?, name?]] }
 // 一個 cookie 最多約 4KB，太長就切成好幾個（oe_draft0、oe_draft1…），oe_draftn 記有幾個
 const OE_COOKIE = "oe_draft";
 const OE_COOKIE_MAX_AGE = 2 * 60 * 60;   // 2 小時（每次暫存、刪除都重新算）
@@ -115,6 +116,7 @@ function renderOrderDrafts() {
         <div class="or-draft-main">
           <div class="or-draft-title">第 ${n + 1} 張　${escapeHtml(d.d.slice(5).replace("-", "/"))} ${escapeHtml(d.t.slice(0, 2) + ":" + d.t.slice(2, 4))}　${escapeHtml(draftTypeLabel(d.y))}　<b>$${draftTotal(d).toLocaleString()}</b></div>
           <div class="or-draft-items">${d.i.map(line => escapeHtml(draftItemName(line[0], line[3]) + " ×" + line[1])).join("、")}</div>
+          ${d.n ? `<div class="or-draft-note">備註：${escapeHtml(String(d.n))}</div>` : ""}
         </div>
         <button type="button" class="or-draft-delete" data-click="removeOrderDraft" data-arg="${escapeHtml(d.k)}" aria-label="刪除第 ${n + 1} 張">刪除</button>
       </div>`).join("")}
@@ -195,6 +197,7 @@ async function loadOrderEntry() {
     setDateInput(dateInput, data.date);
     renderOrderTypes(data.types);
     renderOrderEntry(data.menu);
+    setOrderNoteMax(data.noteMaxLength);
     renderOrderDrafts();
     status.style.display = "none";
     setOrderEntryFormVisible(true);
@@ -346,11 +349,29 @@ function updateOrderTotal() {
 }
 
 // 「輸入清除」：清空這張還沒送出的輸入（暫存的訂單不動）
+// 後台有回 noteMaxLength 才顯示備註欄（舊後台不認得備註，送了也會被丟掉）
+function setOrderNoteMax(value) {
+  const max = Number(value);
+  oeNoteMax = Number.isInteger(max) && max > 0 ? max : 0;
+  const input = document.getElementById("oe-note");
+  if (!input) return;
+  input.style.display = oeNoteMax ? "block" : "none";
+  if (oeNoteMax) input.maxLength = oeNoteMax;
+  else input.value = "";
+}
+
+function readOrderNote() {
+  const input = document.getElementById("oe-note");
+  return oeNoteMax && input ? input.value.trim().slice(0, oeNoteMax) : "";
+}
+
 function clearOrderEntries() {
   document.querySelectorAll("#oe-rows .or-qty, #oe-rows .or-price, #oe-rows .or-name-input").forEach(input => {
     input.value = "";
     input.dataset.lastValid = "";
   });
+  const noteInput = document.getElementById("oe-note");
+  if (noteInput) noteInput.value = "";
   selectOrderType(defaultOrderType());
   updateOrderTotal();
 }
@@ -407,6 +428,8 @@ async function submitOrderRecords() {
       return line;
     })
   };
+  const note = readOrderNote();
+  if (note) draft.n = note;
   drafts.push(draft);
   if (!saveOrderDrafts(drafts)) {
     showCustomAlert("暫存已滿", "暫存的訂單太多了，請先按「全部送出」再繼續輸入。", false, true);
@@ -434,7 +457,7 @@ async function saveAllOrderRecords() {
     action: "orderRecordAdd",
     userId: userId,
     orders: drafts.map(d => ({
-      date: d.d, time: d.t, key: d.k, type: d.y,
+      date: d.d, time: d.t, key: d.k, type: d.y, note: d.n ? String(d.n) : "",
       items: d.i.map(line => Object.assign(
         { itemId: line[0], qty: line[1] },
         line[2] !== null && line[2] !== undefined ? { price: line[2] } : {},
