@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261219-date-calendar">
+  <link rel="stylesheet" href="css/styles.css?v=20261219-order-entry-v2">
 </head>
 <body>
 
@@ -258,9 +258,9 @@
       <!-- 買菜金報告視圖（店長）：選日期，列出當天每一筆，可編輯、刪除 -->
       <div id="petty-report-view" class="sub-card" style="display: none;">
         <div class="form-group" style="margin-top: 0;">
-          <label for="pr-date">選擇日期</label>
+          <label for="pr-date-select">選擇日期</label>
           <div class="pr-date-row">
-            <input id="pr-date" type="date" data-change="fetchPettyCashReport">
+            <select id="pr-date-select" data-change="fetchPettyCashReport"></select>
             <button id="pr-export-btn" type="button" class="pr-export-btn" data-click="exportPettyCashMonth" disabled>📥 匯出當月報告</button>
           </div>
         </div>
@@ -593,7 +593,7 @@
   <script src="js/leave.js?v=20261212-overtime-type"></script>
   <script src="js/salary.js?v=20261212-staff"></script>
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
-  <script src="js/petty-report.js?v=20261219-date-calendar"></script>
+  <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
   <script src="js/order-entry.js?v=20261219-date-calendar"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>

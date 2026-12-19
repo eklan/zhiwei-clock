@@ -153,7 +153,7 @@ body {
 
 /* 買菜金報告：選一天，每筆一列「分類｜金額｜備註｜編輯 刪除」 */
 .pr-date-row { display: flex; gap: 8px; align-items: stretch; }
-.pr-date-row input { flex: 1; min-width: 0; }
+.pr-date-row select { flex: 1; min-width: 0; }
 .pr-export-btn {
   flex: none; padding: 0 12px; min-height: 46px; border: none; border-radius: 8px; cursor: pointer;
   background: #20c997; color: #fff; font-size: 14px; font-weight: bold; white-space: nowrap;
