@@ -401,3 +401,8 @@ body {
 .confirm-msg { font-size: 15px; color: #555; white-space: pre-line; margin: 15px 0; line-height: 1.5; text-align: left; word-break: break-all; }
 .confirm-actions { display: flex; gap: 8px; }
 .confirm-actions .btn-clock { margin: 0; padding: 10px; }
+.confirm-msg b { color: #212529; }
+/* 刪除確認裡的點單內容：和暫存清單一樣黃底咖啡字 */
+.confirm-order { margin: 10px 0; padding: 10px; border: 1px solid #ffe066; border-radius: 8px; background: #fff9db; color: #5c3c00; font-weight: 600; }
+.btn-danger { background-color: #e03131; }
+.btn-danger:active { background-color: #c92a2a; }

@@ -159,13 +159,19 @@ function showCustomAlert(title, msg, isSuccess, isError = false) {
 
 // 確認視窗：標題可以自己寫（瀏覽器內建的 confirm() 標題只會顯示網址）。
 // await showCustomConfirm("確認刪除", "確定要…？") → 按「確定」是 true，按「取消」是 false
+// options.html：msg 是 HTML（裡面的資料呼叫的人要先用 escapeHtml 處理）；options.danger：「確定」用紅色按鈕
 let confirmResolver = null;
 
-function showCustomConfirm(title, msg, okLabel = "確定") {
+function showCustomConfirm(title, msg, okLabel = "確定", options = {}) {
   if (confirmResolver) confirmResolver(false); // 前一個還沒回答的當作取消
   document.getElementById("confirm-title").innerText = title;
-  document.getElementById("confirm-msg").innerText = msg;
-  document.getElementById("confirm-ok").innerText = okLabel;
+  const msgEl = document.getElementById("confirm-msg");
+  if (options.html) msgEl.innerHTML = msg;
+  else msgEl.innerText = msg;
+  const ok = document.getElementById("confirm-ok");
+  ok.innerText = okLabel;
+  ok.classList.toggle("btn-blue", !options.danger);
+  ok.classList.toggle("btn-danger", !!options.danger);
   document.getElementById("confirm-modal").style.display = "flex";
   return new Promise(resolve => { confirmResolver = resolve; });
 }

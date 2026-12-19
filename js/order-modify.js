@@ -163,14 +163,15 @@ async function submitOrderModifyEdit(orderId) {
     showCustomAlert("提示", read.problem, false, true);
     return;
   }
-  const lineText = (name, price, count) => `${name} $${price.toLocaleString()} ×${count}`;
+  // 確認視窗用 HTML：修改後的品項用粗體（名稱都先 escapeHtml）
+  const lineText = (name, price, count) => `${escapeHtml(name)} $${price.toLocaleString()} ×${count}`;
   const changes = [];
   read.lines.forEach((l, k) => {
     const it = order.items[k];
     if (l.name === it.name && l.price === it.price && l.count === it.count) return;
     changes.push(l.count === 0
-      ? `刪除：${lineText(it.name, it.price, it.count)}`
-      : `${lineText(it.name, it.price, it.count)}\n　→ ${lineText(l.name, l.price, l.count)}`);
+      ? `<b>刪除</b>：${lineText(it.name, it.price, it.count)}`
+      : `${lineText(it.name, it.price, it.count)}\n　→ <b>${lineText(l.name, l.price, l.count)}</b>`);
   });
   if (!changes.length) {
     cancelOrderModifyEdit();
@@ -179,7 +180,7 @@ async function submitOrderModifyEdit(orderId) {
   const newTotal = read.lines.reduce((sum, l) => sum + l.price * l.count, 0);
   const title = `${order.orderName}　${order.time}　${order.typeLabel}`;
   if (!await showCustomConfirm("確認修改",
-    `確定要修改這張訂單嗎？\n\n${title}\n${changes.join("\n")}\n\n金額：$${order.total.toLocaleString()} → $${newTotal.toLocaleString()}`, "確定修改")) {
+    `確定要修改這張訂單嗎？\n\n${escapeHtml(title)}\n${changes.join("\n")}\n\n金額：$${order.total.toLocaleString()} → <b>$${newTotal.toLocaleString()}</b>`, "確定修改", { html: true })) {
     return;
   }
 
@@ -206,7 +207,10 @@ async function deleteOrderModify(orderId) {
 
   const items = order.items.map(it => `${it.name} ×${it.count}`).join("、");
   const title = `${omDayLabel(omDate)} ${order.orderName}　${order.time}　${order.typeLabel}　$${order.total.toLocaleString()}`;
-  if (!await showCustomConfirm("確認刪除", `確定要刪除這張訂單嗎？\n\n${title}\n${items}\n\n刪除後無法復原。`, "確定刪除")) return;
+  // 點單內容放在黃底咖啡字的框裡（和暫存清單一樣），「確定刪除」用紅色按鈕
+  if (!await showCustomConfirm("確認刪除",
+    `確定要刪除這張訂單嗎？<div class="confirm-order">${escapeHtml(title)}\n${escapeHtml(items)}</div>刪除後無法復原。`,
+    "確定刪除", { html: true, danger: true })) return;
 
   const outcome = await sendOrderModifyChange({
     action: "orderRecordDelete",
