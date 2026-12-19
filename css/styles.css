@@ -284,7 +284,7 @@ body {
   padding: 10px 0; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #495057;
   font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; touch-action: manipulation;
 }
-.or-type-btn.is-selected { background: #e64980; border-color: #e64980; color: #fff; }
+.or-type-btn.is-selected { background: #ffdeeb; border-color: #f783ac; color: #a61e4d; } /* 柔和的粉色：淺粉底、深粉字 */
 .or-entry-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 48px; gap: 6px; margin-bottom: 6px; }
 .or-entry-row.has-price { grid-template-columns: minmax(0, 1fr) 64px 64px 48px; }
 .or-item-btn {
