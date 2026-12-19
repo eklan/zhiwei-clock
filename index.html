@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261219-order-entry-v2">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-order-draft">
 </head>
 <body>
 
@@ -293,10 +293,18 @@
             <label>訂單類型</label>
             <div id="oe-types" class="or-types"></div>
           </div>
-          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。一次送出就是一張訂單。</div>
+          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「送出紀錄」先暫存這張訂單（2 小時），按「全部保存」才會寫進資料表。</div>
           <div id="oe-rows"></div>
           <div class="or-entry-total"><span>合計</span><span id="oe-total">$0</span></div>
-          <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
+          <div id="oe-drafts" class="or-drafts" style="display: none;"></div>
+          <div class="or-entry-bar">
+            <div id="oe-flash" class="or-flash" style="display: none;" role="status"></div>
+            <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
+            <div class="or-entry-bar-row">
+              <button id="oe-clear" class="btn-clock btn-gray" data-click="clearOrderEntries">輸入清除</button>
+              <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部保存</button>
+            </div>
+          </div>
         </div>
         <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
       </div>
@@ -595,14 +603,14 @@
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261219-date-calendar"></script>
+  <script src="js/order-entry.js?v=20261220-order-draft"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>
   <script src="js/export_xlsx.js?v=20261212-records"></script>
   <script src="js/records.js?v=20261212-pc-export"></script>
   <script src="js/rules.js?v=20261211-csp"></script>
-  <script src="js/events.js?v=20261219-order-entry-v2"></script>
+  <script src="js/events.js?v=20261220-order-draft"></script>
   <script src="js/main.js?v=20261212-records"></script>
 </body>
 </html>
