@@ -117,7 +117,8 @@ function renderOrderDrafts() {
           <div class="or-draft-items">${d.i.map(line => escapeHtml(draftItemName(line[0], line[3]) + " ×" + line[1])).join("、")}</div>
         </div>
         <button type="button" class="or-draft-delete" data-click="removeOrderDraft" data-arg="${escapeHtml(d.k)}" aria-label="刪除第 ${n + 1} 張">刪除</button>
-      </div>`).join("")}`;
+      </div>`).join("")}
+    <div class="or-drafts-note">⚠️ 暫存資料只能存放兩小時，請於時間內送出紀錄</div>`;
 }
 
 function removeOrderDraft(key) {
