@@ -103,6 +103,20 @@ body {
 .btn-gray { background-color: #6c757d; }
 .btn-teal { background-color: #20c997; }
 
+/* 返回首頁／返回員工專區、匯出、查詢等按鈕放在每個畫面最上方 */
+.btn-top { margin-top: 0; }
+
+/* 送出系按鈕（送出申請、確認送出）固定在畫面下方，不管捲到哪裡都看得到；
+   卡片下面留空間，最後一個欄位才不會被擋住（點單紀錄另有 .or-entry-bar） */
+.has-submit-bar { margin-bottom: 90px; }
+.submit-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  max-width: 500px; margin: 0 auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97); border-top: 1px solid #dee2e6;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); border-radius: 12px 12px 0 0;
+}
+.submit-bar .btn-clock { margin: 0; }
+
 .form-group { text-align: left; margin: 12px 0; }
 .form-group label { display: block; font-size: 14px; margin-bottom: 6px; font-weight: 600; color: #495057; }
 .form-group input, .form-group select, .form-group textarea {
