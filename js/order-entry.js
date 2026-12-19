@@ -157,16 +157,21 @@ function setOrderEntryEnabled(enabled) {
   if (!enabled && view && view.style.display !== "none") showHomeMenu();
 }
 
+// 表單和下方的送出按鈕一起顯示／隱藏（返回首頁一直都在）
+function setOrderEntryFormVisible(visible) {
+  document.getElementById("oe-form").style.display = visible ? "block" : "none";
+  document.getElementById("oe-actions").style.display = visible ? "block" : "none";
+}
+
 // 讀 MENU、訂單類型（每次進來都重新讀，MENU 有改就會更新）
 async function loadOrderEntry() {
   const dateInput = document.getElementById("oe-date");
   const status = document.getElementById("oe-status");
-  const form = document.getElementById("oe-form");
   const seq = ++oeLoadSeq;
   if (!oeMenu.length) {
     status.innerText = "讀取中...";
     status.style.display = "block";
-    form.style.display = "none";
+    setOrderEntryFormVisible(false);
   }
 
   try {
@@ -175,7 +180,7 @@ async function loadOrderEntry() {
     if (result.error) {
       status.innerText = result.error;
       status.style.display = "block";
-      form.style.display = "none";
+      setOrderEntryFormVisible(false);
       return;
     }
     const data = result.data;
@@ -183,7 +188,7 @@ async function loadOrderEntry() {
       status.innerText = !data.canEdit ? "只有店長可以使用點單紀錄"
         : (Array.isArray(data.types) ? "MENU 沒有品項" : "後台尚未更新，暫時無法使用。");
       status.style.display = "block";
-      form.style.display = "none";
+      setOrderEntryFormVisible(false);
       return;
     }
     setDateInput(dateInput, data.date);
@@ -191,7 +196,7 @@ async function loadOrderEntry() {
     renderOrderEntry(data.menu);
     renderOrderDrafts();
     status.style.display = "none";
-    form.style.display = "block";
+    setOrderEntryFormVisible(true);
   } catch (error) {
     if (seq !== oeLoadSeq) return;
     if (!oeMenu.length) status.innerText = "讀取失敗：" + error.message;

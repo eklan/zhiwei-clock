@@ -116,6 +116,9 @@ body {
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); border-radius: 12px 12px 0 0;
 }
 .submit-bar .btn-clock { margin: 0; }
+/* 返回首頁在左、送出在右；只有一顆按鈕時佔滿整行 */
+.submit-bar { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.submit-bar > :only-child { grid-column: 1 / -1; }
 
 .form-group { text-align: left; margin: 12px 0; }
 .form-group label { display: block; font-size: 14px; margin-bottom: 6px; font-weight: 600; color: #495057; }
@@ -300,7 +303,7 @@ body {
 }
 .or-name-input::placeholder { font-weight: 400; } /* 和「單價」一樣的灰色提示字 */
 /* 送出紀錄／輸入清除／全部保存：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
-#order-entry-view { margin-bottom: 150px; }
+#order-entry-view { margin-bottom: 210px; }
 .or-entry-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   max-width: 500px; margin: 0 auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
@@ -308,6 +311,7 @@ body {
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); border-radius: 12px 12px 0 0;
 }
 .or-entry-bar .btn-clock, .or-entry-bar #oe-submit { margin: 0; padding: 12px; }
+.or-entry-bar .or-home-btn { margin-bottom: 8px; }
 .or-entry-bar-row { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-bottom: 8px; }
 /* 輸入清除：和暫存清單的「刪除」一樣（白底紅字紅框） */
 .or-entry-bar .or-clear-btn { background: #fff; color: #e03131; border: 1px solid #ffa8a8; }
