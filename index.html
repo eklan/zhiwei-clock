@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-home-bar4">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-home-bar9">
 </head>
 <body>
 
@@ -91,9 +91,9 @@
 
       <!-- 打卡選單 -->
       <div id="clock-menu" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
         <button class="btn-clock btn-on" data-click="handleClock" data-arg="上班">上班打卡</button>
         <button class="btn-clock btn-off" data-click="handleClock" data-arg="下班">下班打卡</button>
+        <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
       </div>
 
       <!-- 補卡申請表單 -->
@@ -316,24 +316,23 @@
             <label>訂單類型</label>
             <div id="oe-types" class="or-types"></div>
           </div>
-          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「送出紀錄」先暫存這張訂單（2 小時），按「全部保存」才會寫進資料表。</div>
+          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「暫存」先把這張訂單存在手機（2 小時），按「全部送出」才會寫進資料表。</div>
           <div id="oe-rows"></div>
           <div class="or-entry-total"><span>合計</span><span id="oe-total">$0</span></div>
           <div id="oe-drafts" class="or-drafts" style="display: none;"></div>
         </div>
-        <!-- 返回首頁一直都在（全部保存左邊）；其他按鈕只在表單讀好之後出現（見 order-entry.js setOrderEntryFormVisible） -->
+        <!-- 第一行：輸入清除｜暫存｜全部送出（表單讀好之後才出現，見 order-entry.js setOrderEntryFormVisible）
+             第二行：返回首頁（一直都在） -->
         <div class="or-entry-bar">
           <div id="oe-actions" style="display: none;">
             <div id="oe-flash" class="or-flash" style="display: none;" role="status"></div>
             <div class="or-entry-bar-row">
               <button id="oe-clear" class="btn-clock or-clear-btn" data-click="clearOrderEntries">輸入清除</button>
-              <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
+              <button id="oe-submit" class="btn-clock or-draft-btn" data-click="submitOrderRecords">暫存</button>
+              <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部送出</button>
             </div>
           </div>
-          <div class="or-entry-bar-last">
-            <button class="btn-clock btn-gray or-home-btn" data-click="showHomeMenu">返回首頁</button>
-            <button id="oe-save-all" class="btn-clock btn-on" style="display: none;" data-click="saveAllOrderRecords" disabled>全部保存</button>
-          </div>
+          <button class="btn-clock btn-gray or-home-btn" data-click="showHomeMenu">返回首頁</button>
         </div>
       </div>
 
@@ -635,7 +634,7 @@
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261220-home-bar3"></script>
+  <script src="js/order-entry.js?v=20261220-home-bar5"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>

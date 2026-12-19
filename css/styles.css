@@ -308,7 +308,7 @@ body {
   font-size: 16px; font-weight: 600; font-family: inherit;
 }
 .or-name-input::placeholder { font-weight: 400; } /* 和「單價」一樣的灰色提示字 */
-/* 送出紀錄／輸入清除／全部保存：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
+/* 輸入清除／暫存／全部送出、返回首頁：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
 #order-entry-view { margin-bottom: 150px; }
 .or-entry-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -317,14 +317,16 @@ body {
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); border-radius: 12px 12px 0 0;
 }
 .or-entry-bar .btn-clock, .or-entry-bar #oe-submit { margin: 0; padding: 12px; }
-/* 最後一行：返回首頁｜全部保存（讀取中只有返回首頁，佔滿整行） */
-.or-entry-bar-last { display: flex; gap: 8px; }
-.or-entry-bar-last .or-home-btn { flex: 1 1 0; }
-.or-entry-bar-last #oe-save-all { flex: 2 1 0; }
-.or-entry-bar-row { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-bottom: 8px; }
+/* 第一行：輸入清除｜暫存｜全部送出（寬度依字數，「全部送出（12 張）」也放得下，剩下的空間平分） */
+.or-entry-bar-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.or-entry-bar-row .btn-clock { width: auto; flex: 1 0 auto; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+@media (max-width: 360px) { .or-entry-bar-row .btn-clock { font-size: 14px; padding-left: 6px; padding-right: 6px; } } /* 窄手機三顆才放得下 */
 /* 輸入清除：和暫存清單的「刪除」一樣（白底紅字紅框） */
 .or-entry-bar .or-clear-btn { background: #fff; color: #e03131; border: 1px solid #ffa8a8; }
 .or-entry-bar .or-clear-btn:active { background: #fff5f5; }
+/* 暫存：和下面「暫存中」清單的標題列一樣（黃底咖啡字） */
+.or-entry-bar .or-draft-btn { background: #ffec99; color: #5c3c00; border: 1px solid #5c3c00; }
+.or-entry-bar .or-draft-btn:active { background: #ffe066; }
 .or-flash { margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; background: #ebfbee; color: #2b8a3e; font-size: 14px; font-weight: 600; text-align: left; }
 .or-drafts { margin-top: 12px; border: 1px solid #ffe066; border-radius: 10px; background: #fff9db; overflow: hidden; text-align: left; }
 .or-drafts-head { display: flex; justify-content: space-between; padding: 8px 10px; background: #ffec99; font-weight: 700; font-size: 14px; color: #5c3c00; }
