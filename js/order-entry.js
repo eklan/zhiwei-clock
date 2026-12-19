@@ -1,7 +1,9 @@
 // 點單紀錄（只有店長看得到，見 role.js）。
 // 上方用日曆選日期（只到今天）和訂單類型（外送／外帶／內用／自取，MENU 的 S1～S4），
 // MENU 每個品項一行「品項按鈕（+1）｜數量｜−（-1）」，時價品項（MENU 沒寫單價）多一格單價；
-// 「單點其他」（後台標 custom）的品項按鈕換成輸入框，可以自己打品項名稱。
+// 「單點其他」（後台標 custom）不在清單裡，改成品項下面的「＋單點其他」按鈕：
+// 按一下新增一組「品名｜單價｜數量」（和買菜金的「＋新增輸入」一樣），最前面的垃圾桶可以刪掉那一組。
+// 日期旁邊的「修改本日點單」（後台回報 canModify 才顯示）見 order-modify.js。
 // 畫面下方固定一行三個按鈕（下面另一行是返回首頁）：
 //   輸入清除：清空目前輸入的數量、單價、名稱，訂單類型回到外帶（已暫存的訂單不動）
 //   暫存：把這張訂單暫存在手機（cookie，2 小時內沒有再動就清掉），清空輸入準備下一張
@@ -15,6 +17,9 @@ let oeType = "";       // 選了哪個訂單類型
 const OE_DEFAULT_TYPE = "S2"; // 預設外帶（一開始和每次清空後）
 let oeFlashTimer = null;
 let oeNoteMax = 0;     // 備註最多幾個字；0 = 後台還不支援備註（不顯示備註欄）
+let oeCustomSeq = 0;   // 單點其他每一組的編號（oe-custom-1、oe-custom-2…）
+// 垃圾桶圖示（和買菜金一樣；暫存清單、單點其他、修改點單共用）
+const OE_TRASH_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>';
 
 // ---------- 暫存（cookie）
 // 每張暫存的訂單：{ d: 日期, t: "HHmmss", k: 4 碼代碼, y: 類型, n?: 備註, i: [[itemId, qty, price?, name?]] }
@@ -113,12 +118,12 @@ function renderOrderDrafts() {
     <div class="or-drafts-head"><span>暫存中（還沒送出）${drafts.length} 張</span><span>$${total.toLocaleString()}</span></div>
     ${drafts.map((d, n) => `
       <div class="or-draft">
+        <button type="button" class="or-draft-delete" data-click="removeOrderDraft" data-arg="${escapeHtml(d.k)}" aria-label="刪除第 ${n + 1} 張" title="刪除">${OE_TRASH_SVG}</button>
         <div class="or-draft-main">
           <div class="or-draft-title">第 ${n + 1} 張　${escapeHtml(d.d.slice(5).replace("-", "/"))} ${escapeHtml(d.t.slice(0, 2) + ":" + d.t.slice(2, 4))}　${escapeHtml(draftTypeLabel(d.y))}　<b>$${draftTotal(d).toLocaleString()}</b></div>
           <div class="or-draft-items">${d.i.map(line => escapeHtml(draftItemName(line[0], line[3]) + " ×" + line[1])).join("、")}</div>
           ${d.n ? `<div class="or-draft-note">備註：${escapeHtml(String(d.n))}</div>` : ""}
         </div>
-        <button type="button" class="or-draft-delete" data-click="removeOrderDraft" data-arg="${escapeHtml(d.k)}" aria-label="刪除第 ${n + 1} 張">刪除</button>
       </div>`).join("")}
     <div class="or-drafts-note">⚠️ 暫存資料只能存放兩小時，請於時間內送出紀錄</div>`;
 }
@@ -198,6 +203,7 @@ async function loadOrderEntry() {
     renderOrderTypes(data.types);
     renderOrderEntry(data.menu);
     setOrderNoteMax(data.noteMaxLength);
+    document.getElementById("oe-modify-btn").style.display = data.canModify ? "" : "none";
     renderOrderDrafts();
     status.style.display = "none";
     setOrderEntryFormVisible(true);
@@ -242,20 +248,18 @@ function renderOrderEntry(menu) {
   if (same) return;
 
   const kept = {};
-  document.querySelectorAll("#oe-rows .or-qty, #oe-rows .or-price, #oe-rows .or-name-input").forEach(input => {
+  document.querySelectorAll("#oe-rows .or-qty, #oe-rows .or-price").forEach(input => {
     kept[input.id] = input.value;
   });
   oeMenu = menu.slice();
+  const customs = oeMenu.filter(m => m.custom);
 
-  document.getElementById("oe-rows").innerHTML = oeMenu.map(m => {
+  document.getElementById("oe-rows").innerHTML = oeMenu.filter(m => !m.custom).map(m => {
     const id = escapeHtml(m.itemId);
     const name = escapeHtml(m.name);
     const isMarket = m.price === null || m.price === undefined;
     const priceTag = isMarket ? "時價" : "$" + Number(m.price).toLocaleString();
-    const itemCell = m.custom
-      ? `<input class="or-name-input" id="or-name-${id}" type="text" maxlength="30" autocomplete="off"
-               placeholder="${name}" aria-label="${name} 品項名稱">`
-      : `<button type="button" class="or-item-btn" data-click="incOrderQty" data-arg="${id}">
+    const itemCell = `<button type="button" class="or-item-btn" data-click="incOrderQty" data-arg="${id}">
           <span class="or-item-name">${name}</span><span class="or-item-price">${priceTag}</span>
         </button>`;
     return `
@@ -269,6 +273,14 @@ function renderOrderEntry(menu) {
       </div>`;
   }).join("");
 
+  // 單點其他：每個 custom 品項一顆「＋」按鈕；MENU 拿掉的品項，已經新增的那幾組也拿掉
+  document.getElementById("oe-custom-add").innerHTML = customs.map(m =>
+    `<button type="button" class="pc-add-row or-custom-add" data-click="addOrderCustomRow" data-arg="${escapeHtml(m.itemId)}">＋${escapeHtml(m.name)}</button>`
+  ).join("");
+  document.querySelectorAll("#oe-customs .or-custom-row").forEach(row => {
+    if (!customs.some(m => String(m.itemId) === row.dataset.itemId)) row.remove();
+  });
+
   Object.keys(kept).forEach(elementId => {
     const input = document.getElementById(elementId);
     if (!input) return;
@@ -276,6 +288,45 @@ function renderOrderEntry(menu) {
     else input.value = input.dataset.lastValid = kept[elementId];
   });
   updateOrderTotal();
+}
+
+// 「＋單點其他」：新增一組「品名｜單價｜數量」
+function addOrderCustomRow(itemId) {
+  const item = oeMenu.find(m => m.custom && String(m.itemId) === String(itemId));
+  if (!item) return;
+  const rowId = "oe-custom-" + (++oeCustomSeq);
+  const row = document.createElement("div");
+  row.className = "or-custom-row";
+  row.id = rowId;
+  row.dataset.itemId = String(item.itemId);
+  row.innerHTML = `
+    <button type="button" class="pc-row-delete or-custom-delete" data-click="removeOrderCustomRow" data-arg="${rowId}" aria-label="刪除這一組" title="刪除這一組">${OE_TRASH_SVG}</button>
+    <input class="or-name-input or-custom-name" type="text" maxlength="30" autocomplete="off" placeholder="品名" aria-label="品名">
+    <input class="or-price or-custom-price" type="number" inputmode="numeric" min="0" max="99999" step="1" autocomplete="off" placeholder="單價" aria-label="單價">
+    <input class="or-qty or-custom-qty" type="number" inputmode="numeric" min="0" max="999" step="1" autocomplete="off" placeholder="數量" aria-label="數量">`;
+  document.getElementById("oe-customs").appendChild(row);
+  row.querySelector(".or-custom-name").focus();
+}
+
+function removeOrderCustomRow(rowId) {
+  const row = document.getElementById(rowId);
+  if (row) row.remove();
+  updateOrderTotal();
+}
+
+// 單點其他的每一組：{ row, itemId, name, customName, qty, price }（沒填單價時 price 是 null）
+function readOrderCustomRows() {
+  return Array.from(document.querySelectorAll("#oe-customs .or-custom-row")).map(row => {
+    const itemId = Number(row.dataset.itemId);
+    const item = oeMenu.find(m => m.itemId === itemId);
+    const priceInput = row.querySelector(".or-custom-price");
+    const customName = row.querySelector(".or-custom-name").value.trim();
+    return {
+      row: row, itemId: itemId, name: customName || (item ? item.name : ""), customName: customName,
+      qty: readOrderInt(row.querySelector(".or-custom-qty")),
+      price: priceInput.value !== "" ? Number(priceInput.value) : null
+    };
+  });
 }
 
 function orderQtyInput(itemId) {
@@ -326,7 +377,11 @@ document.addEventListener("compositionend", cleanOrderInput);
 
 // 有輸入數量的品項：{ itemId, name, customName, qty, price }（時價沒填單價時 price 是 null）
 function collectOrderEntries() {
+  const customs = readOrderCustomRows()
+    .filter(entry => entry.qty > 0)
+    .map(entry => ({ itemId: entry.itemId, name: entry.name, customName: entry.customName, qty: entry.qty, price: entry.price }));
   return oeMenu
+    .filter(m => !m.custom)
     .map(m => {
       const input = orderQtyInput(m.itemId);
       const qty = input ? readOrderInt(input) : 0;
@@ -335,11 +390,10 @@ function collectOrderEntries() {
         const priceInput = document.getElementById("or-price-" + m.itemId);
         price = priceInput && priceInput.value !== "" ? Number(priceInput.value) : null;
       }
-      const nameInput = m.custom ? document.getElementById("or-name-" + m.itemId) : null;
-      const customName = nameInput ? nameInput.value.trim() : "";
-      return { itemId: m.itemId, name: customName || m.name, customName: customName, qty: qty, price: price };
+      return { itemId: m.itemId, name: m.name, customName: "", qty: qty, price: price };
     })
-    .filter(entry => entry.qty > 0);
+    .filter(entry => entry.qty > 0)
+    .concat(customs);
 }
 
 function updateOrderTotal() {
@@ -366,10 +420,11 @@ function readOrderNote() {
 }
 
 function clearOrderEntries() {
-  document.querySelectorAll("#oe-rows .or-qty, #oe-rows .or-price, #oe-rows .or-name-input").forEach(input => {
+  document.querySelectorAll("#oe-rows .or-qty, #oe-rows .or-price").forEach(input => {
     input.value = "";
     input.dataset.lastValid = "";
   });
+  document.getElementById("oe-customs").innerHTML = "";
   const noteInput = document.getElementById("oe-note");
   if (noteInput) noteInput.value = "";
   selectOrderType(defaultOrderType());
@@ -402,6 +457,12 @@ async function submitOrderRecords() {
   const type = oeTypes.find(t => t.code === oeType);
   if (!type) {
     showCustomAlert("提示", "請選擇訂單類型（外送、外帶、內用、自取）", false, true);
+    return;
+  }
+  // 單點其他填了品名或單價卻沒填數量：提醒一下，不要默默略過
+  const noQty = readOrderCustomRows().find(entry => entry.qty === 0 && (entry.customName || entry.price !== null));
+  if (noQty) {
+    showCustomAlert("提示", `「${noQty.name}」請輸入數量（不要的話按最前面的垃圾桶刪掉）`, false, true);
     return;
   }
   const entries = collectOrderEntries();
