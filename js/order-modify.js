@@ -114,7 +114,7 @@ function omEditorHtml(o) {
       <div class="om-edit-hint">數量改成 0 就會刪掉那個品項；要刪除整張訂單請按左邊的垃圾桶。</div>
       <div class="pr-edit-actions">
         <button type="button" class="btn-clock btn-gray" data-click="cancelOrderModifyEdit">取消</button>
-        <button type="button" class="btn-clock btn-blue" data-click="submitOrderModifyEdit" data-arg="${escapeHtml(o.orderId)}">送出修改</button>
+        <button type="button" class="btn-clock om-submit-btn" data-click="submitOrderModifyEdit" data-arg="${escapeHtml(o.orderId)}">送出修改</button>
       </div>
     </div>`;
 }

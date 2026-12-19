@@ -340,6 +340,9 @@ body {
 .om-line-head { font-size: 12px; color: #6c757d; margin-bottom: 2px; }
 .om-line-head span:not(:first-child) { text-align: center; }
 .om-line .om-name.is-locked { background: #f1f3f5; border-color: #dee2e6; color: #495057; } /* 只有單點其他可以改品名 */
+/* 送出修改：和「暫存」按鈕一樣黃底咖啡字 */
+.om-edit .om-submit-btn { background: #ffec99; color: #5c3c00; border: 1px solid #5c3c00; }
+.om-edit .om-submit-btn:active { background: #ffe066; }
 .om-edit-hint { font-size: 12px; color: #6c757d; margin: 2px 0 8px; }
 /* 輸入清除／暫存／全部送出、返回首頁：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
 #order-entry-view { margin-bottom: 150px; }
