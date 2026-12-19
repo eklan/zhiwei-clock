@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-home-bar2">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-home-bar4">
 </head>
 <body>
 
@@ -135,7 +135,6 @@
 
       <!-- 打卡紀錄視圖 -->
       <div id="records-view" class="sub-card has-submit-bar" style="display: none;">
-        <button id="records-export-btn" class="btn-clock btn-teal btn-top" data-click="exportClockRecords" disabled>📥 匯出此月報表（Excel）</button>
         <div class="form-group" id="records-staff-group" style="display: none; margin-top: 0;">
           <label for="records-staff-select">選擇員工</label>
           <select id="records-staff-select" data-change="fetchClockRecords"></select>
@@ -146,8 +145,10 @@
         </div>
         <div id="records-summary" class="records-summary"></div>
         <div id="records-list">查詢中...</div>
-        <div class="submit-bar">
+        <!-- 放得下就同一行，放不下就各自一行 -->
+        <div class="submit-bar submit-bar-wrap">
           <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+          <button id="records-export-btn" class="btn-clock btn-teal" data-click="exportClockRecords" disabled>📥 匯出此月報表（Excel）</button>
         </div>
       </div>
 
@@ -320,16 +321,18 @@
           <div class="or-entry-total"><span>合計</span><span id="oe-total">$0</span></div>
           <div id="oe-drafts" class="or-drafts" style="display: none;"></div>
         </div>
-        <!-- 返回首頁自己一行，一直都在；送出相關按鈕只在表單讀好之後出現（見 order-entry.js setOrderEntryFormVisible） -->
+        <!-- 返回首頁一直都在（全部保存左邊）；其他按鈕只在表單讀好之後出現（見 order-entry.js setOrderEntryFormVisible） -->
         <div class="or-entry-bar">
-          <button class="btn-clock btn-gray or-home-btn" data-click="showHomeMenu">返回首頁</button>
           <div id="oe-actions" style="display: none;">
             <div id="oe-flash" class="or-flash" style="display: none;" role="status"></div>
             <div class="or-entry-bar-row">
               <button id="oe-clear" class="btn-clock or-clear-btn" data-click="clearOrderEntries">輸入清除</button>
               <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
             </div>
-            <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部保存</button>
+          </div>
+          <div class="or-entry-bar-last">
+            <button class="btn-clock btn-gray or-home-btn" data-click="showHomeMenu">返回首頁</button>
+            <button id="oe-save-all" class="btn-clock btn-on" style="display: none;" data-click="saveAllOrderRecords" disabled>全部保存</button>
           </div>
         </div>
       </div>
@@ -632,7 +635,7 @@
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261220-home-bar"></script>
+  <script src="js/order-entry.js?v=20261220-home-bar3"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>

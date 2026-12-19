@@ -157,10 +157,11 @@ function setOrderEntryEnabled(enabled) {
   if (!enabled && view && view.style.display !== "none") showHomeMenu();
 }
 
-// 表單和下方的送出按鈕一起顯示／隱藏（返回首頁一直都在）
+// 表單和下方的送出按鈕、全部保存一起顯示／隱藏（返回首頁一直都在）
 function setOrderEntryFormVisible(visible) {
   document.getElementById("oe-form").style.display = visible ? "block" : "none";
   document.getElementById("oe-actions").style.display = visible ? "block" : "none";
+  document.getElementById("oe-save-all").style.display = visible ? "" : "none";
 }
 
 // 讀 MENU、訂單類型（每次進來都重新讀，MENU 有改就會更新）
