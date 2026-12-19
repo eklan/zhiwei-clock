@@ -303,7 +303,7 @@ function addOrderCustomRow(itemId) {
     <button type="button" class="pc-row-delete or-custom-delete" data-click="removeOrderCustomRow" data-arg="${rowId}" aria-label="刪除這一組" title="刪除這一組">${OE_TRASH_SVG}</button>
     <input class="or-name-input or-custom-name" type="text" maxlength="30" autocomplete="off" placeholder="品名" aria-label="品名">
     <input class="or-price or-custom-price" type="number" inputmode="numeric" min="0" max="99999" step="1" autocomplete="off" placeholder="單價" aria-label="單價">
-    <input class="or-qty or-custom-qty" type="number" inputmode="numeric" min="0" max="999" step="1" autocomplete="off" placeholder="1" aria-label="數量（空白是 1）">`;
+    <input class="or-qty or-custom-qty" type="number" inputmode="numeric" min="0" max="999" step="1" autocomplete="off" placeholder="0" aria-label="數量">`;
   document.getElementById("oe-customs").appendChild(row);
   row.querySelector(".or-custom-name").focus();
 }
@@ -315,19 +315,16 @@ function removeOrderCustomRow(rowId) {
 }
 
 // 單點其他的每一組：{ row, itemId, name, customName, qty, price }（沒填單價時 price 是 null）
-// 數量欄的提示是 1：有填品名或單價、數量空白時當作 1 份
 function readOrderCustomRows() {
   return Array.from(document.querySelectorAll("#oe-customs .or-custom-row")).map(row => {
     const itemId = Number(row.dataset.itemId);
     const item = oeMenu.find(m => m.itemId === itemId);
     const priceInput = row.querySelector(".or-custom-price");
     const customName = row.querySelector(".or-custom-name").value.trim();
-    const qtyInput = row.querySelector(".or-custom-qty");
-    const price = priceInput.value !== "" ? Number(priceInput.value) : null;
-    const qty = qtyInput.value === "" && (customName || price !== null) ? 1 : readOrderInt(qtyInput);
     return {
       row: row, itemId: itemId, name: customName || (item ? item.name : ""), customName: customName,
-      qty: qty, price: price
+      qty: readOrderInt(row.querySelector(".or-custom-qty")),
+      price: priceInput.value !== "" ? Number(priceInput.value) : null
     };
   });
 }
@@ -462,10 +459,10 @@ async function submitOrderRecords() {
     showCustomAlert("提示", "請選擇訂單類型（外送、外帶、內用、自取）", false, true);
     return;
   }
-  // 單點其他填了品名或單價、數量卻填 0：提醒一下，不要默默略過（數量空白當作 1）
+  // 單點其他填了品名或單價卻沒填數量：提醒一下，不要默默略過
   const noQty = readOrderCustomRows().find(entry => entry.qty === 0 && (entry.customName || entry.price !== null));
   if (noQty) {
-    showCustomAlert("提示", `「${noQty.name}」的數量是 0，請輸入數量（不要的話按最前面的垃圾桶刪掉）`, false, true);
+    showCustomAlert("提示", `「${noQty.name}」請輸入數量（不要的話按最前面的垃圾桶刪掉）`, false, true);
     return;
   }
   const entries = collectOrderEntries();
