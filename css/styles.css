@@ -73,6 +73,7 @@ body {
 .card-clean { border-top: 5px solid #0dcaf0; }
 .card-rules { border-top: 5px solid #6c757d; }
 .card-sub { border-top: 5px solid #6f42c1; }
+.card-orders { border-top: 5px solid #e64980; }
 
 .sub-card {
   background: #ffffff;
@@ -239,3 +240,53 @@ body {
 .records-status.is-muted { background: #e9ecef; color: #6c757d; }
 .records-status.is-warn { background: #fff3cd; color: #997404; }
 .btn-clock:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 點單紀錄（orders.js） */
+.or-head, .or-item { display: grid; grid-template-columns: minmax(0, 1fr) 48px 76px; gap: 6px; align-items: center; text-align: left; }
+.or-head { font-size: 13px; font-weight: 600; color: #495057; background: #f1f3f5; padding: 8px 10px; border-radius: 8px; margin-bottom: 2px; }
+.or-head span:not(:first-child), .or-total, .or-amount { text-align: right; }
+.or-amount { font-weight: 600; color: #212529; white-space: nowrap; }
+.or-sum { margin-top: 12px; background: #f8f9fa; border-radius: 8px; padding: 4px 10px; }
+.or-sum-line { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #e9ecef; font-size: 15px; font-weight: 700; }
+.or-sum-line:last-child { border-bottom: none; }
+.or-item { padding: 9px 10px; border-bottom: 1px solid #e9ecef; font-size: 15px; }
+.or-name { color: #212529; word-break: break-all; }
+.or-total { font-weight: 600; color: #212529; white-space: nowrap; }
+.or-item.is-customers { background: #fff0f6; font-weight: 700; border-bottom-color: #fcc2d7; }
+.or-item.is-summary { background: #f8f9fa; font-weight: 700; }
+.or-item.is-customers .or-name, .or-item.is-summary .or-name { font-weight: 700; }
+.or-entry-hint { font-size: 13px; color: #6c757d; margin: 0 0 10px; text-align: left; }
+.or-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.or-type-btn {
+  padding: 10px 0; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #495057;
+  font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; touch-action: manipulation;
+}
+.or-type-btn.is-selected { background: #e64980; border-color: #e64980; color: #fff; }
+.or-entry-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px 48px; gap: 6px; margin-bottom: 6px; }
+.or-entry-row.has-price { grid-template-columns: minmax(0, 1fr) 64px 64px 48px; }
+.or-item-btn {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  min-width: 0; padding: 10px; border: 1px solid #a5d8ff; border-radius: 8px; background: #e7f5ff;
+  color: #1864ab; font-size: 15px; font-weight: 600; font-family: inherit; text-align: left; cursor: pointer;
+  word-break: break-all; touch-action: manipulation;
+}
+.or-item-price { flex-shrink: 0; font-size: 12px; font-weight: 500; color: #4dabf7; }
+.or-entry-row.has-price .or-item-price { display: none; }
+.or-price {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 4px;
+  border: 1px solid #ffd8a8; border-radius: 8px; font-size: 16px; font-family: inherit;
+  text-align: center; color: #212529; background: #fff9db;
+}
+.or-entry-total { display: flex; justify-content: space-between; margin-top: 10px; padding: 10px; background: #fff0f6; border-radius: 8px; font-size: 16px; font-weight: 700; }
+.or-item-btn:active { background: #d0ebff; }
+.or-qty {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 4px;
+  border: 1px solid #ced4da; border-radius: 8px; font-size: 16px; font-family: inherit;
+  font-weight: 600; text-align: center; color: #212529; background: #fff;
+}
+.or-minus-btn {
+  min-width: 0; border: 1px solid #ced4da; border-radius: 8px; background: #f8f9fa; color: #495057;
+  font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; touch-action: manipulation;
+}
+.or-minus-btn:active { background: #e9ecef; }
+#oe-submit { margin-top: 10px; }

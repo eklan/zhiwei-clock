@@ -1,10 +1,10 @@
-// 職權：決定要不要顯示主管功能（主管審核按鈕、買菜金的「店主入金」、薪資與打卡紀錄的「選擇員工」、買菜金報告）
+// 職權：決定要不要顯示主管功能（主管審核按鈕、買菜金的「店主入金」、薪資與打卡紀錄的「選擇員工」、買菜金報告、點單紀錄）
 //
 // 開啟頁面時先套用這支手機上次記住的職權，主管功能馬上就出現，不用等後台；
 // 同時向後台確認最新職權（店長、管理員順便帶回員工清單），有變動就更新畫面並記下來。
 // 這只影響畫面顯示：真正的權限都由後台檢查，就算有人改了手機裡記住的資料，也拿不到別人的資料。
 
-const NO_ROLE = { canReview: false, canViewAllSalary: false, canViewAllClockRecords: false, canManagePettyCash: false, staff: [] };
+const NO_ROLE = { canReview: false, canViewAllSalary: false, canViewAllClockRecords: false, canManagePettyCash: false, canEditOrderRecords: false, staff: [] };
 
 function roleCacheKey() {
   return "zhiwei-role:" + (isDevEnv ? "dev:" : "") + userId;
@@ -21,7 +21,7 @@ function loadCachedRole() {
 
 function saveCachedRole(role) {
   try {
-    if (role.canReview || role.canViewAllSalary || role.canViewAllClockRecords || role.canManagePettyCash) {
+    if (role.canReview || role.canViewAllSalary || role.canViewAllClockRecords || role.canManagePettyCash || role.canEditOrderRecords) {
       localStorage.setItem(roleCacheKey(), JSON.stringify(role));
     } else {
       localStorage.removeItem(roleCacheKey());
@@ -41,6 +41,8 @@ function normalizeRole(data) {
     canViewAllClockRecords: !!(data && data.canViewAllClockRecords),
     // 舊後台沒有這個欄位：不顯示買菜金報告（舊後台也沒有報告功能）
     canManagePettyCash: !!(data && data.canManagePettyCash),
+    // 舊後台沒有這個欄位：不顯示點單紀錄（舊後台也不能送出）
+    canEditOrderRecords: !!(data && data.canEditOrderRecords),
     staff: staff || []
   };
 }
@@ -57,6 +59,18 @@ function applyRole(role) {
   setSalaryStaffList(role.canViewAllSalary ? role.staff : null);          // 只有店長
   setRecordsStaffList(role.canViewAllClockRecords ? role.staff : null);   // 店長、管理員
   setPettyReportEnabled(role.canManagePettyCash);                         // 只有店長
+  setOrderEntryEnabled(role.canEditOrderRecords);                         // 只有店長
+  layoutHomeExtraCards();
+}
+
+// 首頁最後幾個卡片（點單統計、點單紀錄、買菜金報告）兩個一排；最後一排只剩一個時佔滿一排
+function layoutHomeExtraCards() {
+  const cards = ["order-stats-button", "order-entry-button", "petty-report-button"]
+    .map(id => document.getElementById(id))
+    .filter(card => card && card.style.display !== "none");
+  cards.forEach((card, i) => {
+    card.style.gridColumn = (i === cards.length - 1 && cards.length % 2 === 1) ? "span 2" : "";
+  });
 }
 
 // 店長用的「選擇員工」下拉選單：本人排第一，接著 extraOptions（例如「全部員工」），再來是其他員工。
