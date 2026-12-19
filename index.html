@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-order-edit">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-order-edit-confirm">
 </head>
 <body>
 
@@ -636,6 +636,18 @@
       </div>
       
       <!-- 結果提示卡片 -->
+      <!-- 確認視窗（showCustomConfirm，見 common.js）：標題寫「確認修改」「確認刪除」等 -->
+      <div id="confirm-modal" class="confirm-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="confirm-box">
+          <h4 id="confirm-title" class="confirm-title">確認</h4>
+          <p id="confirm-msg" class="confirm-msg"></p>
+          <div class="confirm-actions">
+            <button type="button" class="btn-clock btn-gray" data-click="answerConfirm" data-arg="no">取消</button>
+            <button type="button" id="confirm-ok" class="btn-clock btn-blue" data-click="answerConfirm" data-arg="yes">確定</button>
+          </div>
+        </div>
+      </div>
+
       <div id="result-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 999;">
         <div style="background: white; padding: 20px; border-radius: 12px; width: 80%; max-width: 300px; text-align: center;">
           <h4 id="modal-title" style="margin-top: 0; color: #333;">登記成功</h4>
@@ -647,7 +659,7 @@
   </div>
 
   <script src="js/config.js?v=20261211-csp"></script>
-  <script src="js/common.js?v=20261220-order-edit"></script>
+  <script src="js/common.js?v=20261220-order-edit-confirm"></script>
   <script src="js/clock.js?v=20261212-stay-on-page"></script>
   <script src="js/leave.js?v=20261212-overtime-type"></script>
   <script src="js/salary.js?v=20261212-staff"></script>
@@ -655,14 +667,14 @@
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261220-order-edit"></script>
   <script src="js/order-entry.js?v=20261220-order-edit"></script>
-  <script src="js/order-modify.js?v=20261220-order-edit"></script>
+  <script src="js/order-modify.js?v=20261220-order-edit-confirm"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>
   <script src="js/export_xlsx.js?v=20261212-records"></script>
   <script src="js/records.js?v=20261212-pc-export"></script>
   <script src="js/rules.js?v=20261211-csp"></script>
-  <script src="js/events.js?v=20261220-order-edit"></script>
+  <script src="js/events.js?v=20261220-order-edit-confirm"></script>
   <script src="js/main.js?v=20261212-records"></script>
 </body>
 </html>

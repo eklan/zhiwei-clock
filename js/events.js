@@ -22,7 +22,7 @@ const CLICK_ACTIONS = {
   showSalesForm, submitSales,
   showCleanForm, submitClean, fetchLastCleanRecords,
   showRulesView, toggleRule,
-  closeModal
+  closeModal, answerConfirm
 };
 
 const CHANGE_ACTIONS = {

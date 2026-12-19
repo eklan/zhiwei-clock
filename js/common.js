@@ -157,6 +157,26 @@ function showCustomAlert(title, msg, isSuccess, isError = false) {
   document.getElementById("result-modal").style.display = "flex";
 }
 
+// 確認視窗：標題可以自己寫（瀏覽器內建的 confirm() 標題只會顯示網址）。
+// await showCustomConfirm("確認刪除", "確定要…？") → 按「確定」是 true，按「取消」是 false
+let confirmResolver = null;
+
+function showCustomConfirm(title, msg, okLabel = "確定") {
+  if (confirmResolver) confirmResolver(false); // 前一個還沒回答的當作取消
+  document.getElementById("confirm-title").innerText = title;
+  document.getElementById("confirm-msg").innerText = msg;
+  document.getElementById("confirm-ok").innerText = okLabel;
+  document.getElementById("confirm-modal").style.display = "flex";
+  return new Promise(resolve => { confirmResolver = resolve; });
+}
+
+function answerConfirm(answer) {
+  document.getElementById("confirm-modal").style.display = "none";
+  const resolve = confirmResolver;
+  confirmResolver = null;
+  if (resolve) resolve(answer === "yes");
+}
+
 function closeModal() {
   document.getElementById("result-modal").style.display = "none";
   if (reloadOnModalClose) {
