@@ -10,7 +10,7 @@ let prData = null;      // 目前畫面上的報告
 let prEditingId = null; // 正在編輯的那一筆
 let prStartDate = null; // 從外部瀏覽器開啟時要看的日期（網址 ?open=pettyReport&date=…）
 
-// date：要看哪一天（yyyy-MM-dd），沒帶就是下拉選單目前選的，第一次開啟是今天
+// date：要看哪一天（yyyy-MM-dd），沒帶就是日曆目前選的，第一次開啟是今天
 function showPettyCashReport(date) {
   hideAllViews();
   document.getElementById("petty-report-view").style.display = "block";
@@ -28,8 +28,7 @@ function setPettyReportEnabled(enabled) {
 }
 
 async function fetchPettyCashReport() {
-  const select = document.getElementById("pr-date-select");
-  const date = prStartDate || select.value;
+  const date = prStartDate || document.getElementById("pr-date").value;
   prStartDate = null;
   const seq = ++prRequestSeq;
   const list = document.getElementById("pr-list");
@@ -70,26 +69,10 @@ function showPettyReportData(result) {
   }
   prData = result;
   prEditingId = null;
-  fillPettyReportDates(result.dates, result.date);
+  setDateInput(document.getElementById("pr-date"), result.date);
   renderPettyCashReport();
   updatePettyReportExportButton();
   return true;
-}
-
-// 日期下拉選單：後台回傳有資料的日期（含今天，新的在前），顯示成「2026/12/12 (六)」
-function fillPettyReportDates(dates, selected) {
-  const select = document.getElementById("pr-date-select");
-  const current = [...select.options].map(option => option.value).join();
-  if (current !== dates.join()) {
-    select.innerHTML = "";
-    dates.forEach(date => {
-      const option = document.createElement("option");
-      option.value = date;
-      option.textContent = prDayLabel(date);
-      select.appendChild(option);
-    });
-  }
-  select.value = selected;
 }
 
 function renderPettyCashReport() {
