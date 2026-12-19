@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-draft-note">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-order-note">
 </head>
 <body>
 
@@ -318,6 +318,8 @@
           </div>
           <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「暫存」先把這張訂單存在手機（2 小時），按「全部送出」才會寫進資料表。</div>
           <div id="oe-rows"></div>
+          <!-- 備註：有填才寫進點單紀錄的 description；後台回報支援（noteMaxLength）才顯示 -->
+          <textarea id="oe-note" class="or-note" rows="2" placeholder="備註：" aria-label="備註" style="display: none;"></textarea>
           <div class="or-entry-total"><span>合計</span><span id="oe-total">$0</span></div>
           <div id="oe-drafts" class="or-drafts" style="display: none;"></div>
         </div>
@@ -634,7 +636,7 @@
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261220-draft-note2"></script>
+  <script src="js/order-entry.js?v=20261220-order-note"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>
