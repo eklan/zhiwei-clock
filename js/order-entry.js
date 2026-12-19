@@ -2,10 +2,10 @@
 // 上方用日曆選日期（只到今天）和訂單類型（外送／外帶／內用／自取，MENU 的 S1～S4），
 // MENU 每個品項一行「品項按鈕（+1）｜數量｜−（-1）」，時價品項（MENU 沒寫單價）多一格單價；
 // 「單點其他」（後台標 custom）的品項按鈕換成輸入框，可以自己打品項名稱。
-// 畫面下方固定三個按鈕：
-//   送出紀錄：把這張訂單暫存在手機（cookie，2 小時內沒有再動就清掉），清空輸入準備下一張
+// 畫面下方固定一行三個按鈕（下面另一行是返回首頁）：
 //   輸入清除：清空目前輸入的數量、單價、名稱，訂單類型回到外帶（已暫存的訂單不動）
-//   全部保存：把暫存的訂單一次送到後台，寫進「點單紀錄」「點單詳細紀錄」
+//   暫存：把這張訂單暫存在手機（cookie，2 小時內沒有再動就清掉），清空輸入準備下一張
+//   全部送出：把暫存的訂單一次送到後台，寫進「點單紀錄」「點單詳細紀錄」
 // 權限、檢查、單價都在後台（orders.gs），這裡只負責畫面、暫存和顯示合計。查看統計在「點單統計」（order-stats.js）。
 
 let oeLoadSeq = 0;
@@ -91,13 +91,13 @@ function draftTypeLabel(code) {
   return type ? type.label : code;
 }
 
-// 暫存清單（在合計下面）和「全部保存」按鈕上的張數
+// 暫存清單（在合計下面）和「全部送出」按鈕上的張數
 function renderOrderDrafts() {
   const drafts = loadOrderDrafts();
   const box = document.getElementById("oe-drafts");
   const saveBtn = document.getElementById("oe-save-all");
   if (saveBtn) {
-    saveBtn.innerText = drafts.length ? `全部保存（${drafts.length} 張）` : "全部保存";
+    saveBtn.innerText = drafts.length ? `全部送出（${drafts.length} 張）` : "全部送出";
     saveBtn.disabled = drafts.length === 0;
   }
   if (!box) return;
@@ -109,7 +109,7 @@ function renderOrderDrafts() {
   const total = drafts.reduce((sum, d) => sum + draftTotal(d), 0);
   box.style.display = "block";
   box.innerHTML = `
-    <div class="or-drafts-head"><span>暫存中（還沒保存）${drafts.length} 張</span><span>$${total.toLocaleString()}</span></div>
+    <div class="or-drafts-head"><span>暫存中（還沒送出）${drafts.length} 張</span><span>$${total.toLocaleString()}</span></div>
     ${drafts.map((d, n) => `
       <div class="or-draft">
         <div class="or-draft-main">
@@ -157,16 +157,21 @@ function setOrderEntryEnabled(enabled) {
   if (!enabled && view && view.style.display !== "none") showHomeMenu();
 }
 
+// 表單和下方的輸入清除／暫存／全部送出一起顯示／隱藏（返回首頁一直都在）
+function setOrderEntryFormVisible(visible) {
+  document.getElementById("oe-form").style.display = visible ? "block" : "none";
+  document.getElementById("oe-actions").style.display = visible ? "block" : "none";
+}
+
 // 讀 MENU、訂單類型（每次進來都重新讀，MENU 有改就會更新）
 async function loadOrderEntry() {
   const dateInput = document.getElementById("oe-date");
   const status = document.getElementById("oe-status");
-  const form = document.getElementById("oe-form");
   const seq = ++oeLoadSeq;
   if (!oeMenu.length) {
     status.innerText = "讀取中...";
     status.style.display = "block";
-    form.style.display = "none";
+    setOrderEntryFormVisible(false);
   }
 
   try {
@@ -175,7 +180,7 @@ async function loadOrderEntry() {
     if (result.error) {
       status.innerText = result.error;
       status.style.display = "block";
-      form.style.display = "none";
+      setOrderEntryFormVisible(false);
       return;
     }
     const data = result.data;
@@ -183,7 +188,7 @@ async function loadOrderEntry() {
       status.innerText = !data.canEdit ? "只有店長可以使用點單紀錄"
         : (Array.isArray(data.types) ? "MENU 沒有品項" : "後台尚未更新，暫時無法使用。");
       status.style.display = "block";
-      form.style.display = "none";
+      setOrderEntryFormVisible(false);
       return;
     }
     setDateInput(dateInput, data.date);
@@ -191,7 +196,7 @@ async function loadOrderEntry() {
     renderOrderEntry(data.menu);
     renderOrderDrafts();
     status.style.display = "none";
-    form.style.display = "block";
+    setOrderEntryFormVisible(true);
   } catch (error) {
     if (seq !== oeLoadSeq) return;
     if (!oeMenu.length) status.innerText = "讀取失敗：" + error.message;
@@ -362,7 +367,7 @@ function randomDraftKey() {
   return [...bytes].map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
-// 「送出紀錄」：這張訂單先暫存在手機，按「全部保存」才寫進資料表
+// 「暫存」：這張訂單先暫存在手機，按「全部送出」才寫進資料表
 async function submitOrderRecords() {
   if (!oeMenu.length || isSubmitting) return;
   await closeKeyboard(); // 數字鍵盤會擋住提示
@@ -403,26 +408,26 @@ async function submitOrderRecords() {
   };
   drafts.push(draft);
   if (!saveOrderDrafts(drafts)) {
-    showCustomAlert("暫存已滿", "暫存的訂單太多了，請先按「全部保存」再繼續輸入。", false, true);
+    showCustomAlert("暫存已滿", "暫存的訂單太多了，請先按「全部送出」再繼續輸入。", false, true);
     return;
   }
 
   clearOrderEntries();
   renderOrderDrafts();
-  flashOrderEntry(`已暫存第 ${drafts.length} 張（${type.label} $${draftTotal(draft).toLocaleString()}），記得按「全部保存」`);
+  flashOrderEntry(`已暫存第 ${drafts.length} 張（${type.label} $${draftTotal(draft).toLocaleString()}），記得按「全部送出」`);
 }
 
-// 「全部保存」：暫存的訂單一次寫進資料表
+// 「全部送出」：暫存的訂單一次寫進資料表
 async function saveAllOrderRecords() {
   if (isSubmitting) return;
   await closeKeyboard();
   const drafts = loadOrderDrafts();
   if (!drafts.length) {
-    showCustomAlert("提示", "沒有暫存的訂單（按「送出紀錄」會先暫存）", false, true);
+    showCustomAlert("提示", "沒有暫存的訂單（請先按「暫存」）", false, true);
     return;
   }
   const total = drafts.reduce((sum, d) => sum + draftTotal(d), 0);
-  if (!confirm(`確定要保存 ${drafts.length} 張訂單（合計 $${total.toLocaleString()}）嗎？`)) return;
+  if (!confirm(`確定要送出 ${drafts.length} 張訂單（合計 $${total.toLocaleString()}）嗎？`)) return;
 
   const result = await submitToAppsScript({
     action: "orderRecordAdd",
@@ -435,17 +440,17 @@ async function saveAllOrderRecords() {
         line[3] ? { name: line[3] } : {}
       ))
     }))
-  }, "保存失敗");
+  }, "送出失敗");
   if (!result) return; // 失敗原因已經顯示，暫存的訂單保留
   if (!Array.isArray(result.saved)) {
-    showCustomAlert("保存失敗", "後台尚未更新，暫存的訂單還在，請稍後再試。", false, true);
+    showCustomAlert("送出失敗", "後台尚未更新，暫存的訂單還在，請稍後再試。", false, true);
     return;
   }
 
-  // 保存成功的（含之前已經保存過的）從暫存拿掉；保存時有人又暫存了新的，留著
+  // 送出成功的（含之前已經送出過的）從暫存拿掉；送出時有人又暫存了新的，留著
   const sentKeys = drafts.map(d => d.k);
   saveOrderDrafts(loadOrderDrafts().filter(d => sentKeys.indexOf(d.k) < 0));
   renderOrderDrafts();
   const names = result.saved.map(s => `${s.orderName}（${s.typeLabel} $${Number(s.totalAmount).toLocaleString()}）`).join("\n");
-  showCustomAlert("保存成功", [result.status, names].filter(Boolean).join("\n\n"), true, false);
+  showCustomAlert("送出成功", [result.status, names].filter(Boolean).join("\n\n"), true, false);
 }

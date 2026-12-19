@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-top-actions">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-soft-type">
 </head>
 <body>
 
@@ -59,7 +59,6 @@
 
       <!-- 員工專區 -->
       <div id="staff-menu" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
         <div class="grid-menu">
           <div class="menu-card card-staff" data-click="showLeaveForm">
             <div class="icon">📝</div><div class="title">請假申請</div>
@@ -87,18 +86,18 @@
             <div class="icon">🔍</div><div class="title">主管審核</div>
           </div>
         </div>
+        <button class="btn-clock btn-gray" style="margin-top: 15px;" data-click="showHomeMenu">返回首頁</button>
       </div>
 
       <!-- 打卡選單 -->
       <div id="clock-menu" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
         <button class="btn-clock btn-on" data-click="handleClock" data-arg="上班">上班打卡</button>
         <button class="btn-clock btn-off" data-click="handleClock" data-arg="下班">下班打卡</button>
+        <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
       </div>
 
       <!-- 補卡申請表單 -->
       <div id="missed-clock-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
         <h4 style="margin-top:0;">補卡申請</h4>
         <div class="form-group">
           <label for="mc-date">補卡日期</label>
@@ -120,21 +119,22 @@
           <textarea id="mc-reason" placeholder="例：忘記打卡"></textarea>
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
           <button class="btn-clock btn-blue" data-click="submitMissedClock">送出補卡申請</button>
         </div>
       </div>
 
       <!-- 今日出勤看板視圖 -->
-      <div id="attendance-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="attendance-view" class="sub-card has-submit-bar" style="display: none;">
         <h4 style="margin-top:0;">今日門市出勤動態</h4>
         <div id="attendance-list">讀取中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>
 
       <!-- 打卡紀錄視圖 -->
-      <div id="records-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
-        <button id="records-export-btn" class="btn-clock btn-teal" data-click="exportClockRecords" disabled>📥 匯出此月報表（Excel）</button>
+      <div id="records-view" class="sub-card has-submit-bar" style="display: none;">
         <div class="form-group" id="records-staff-group" style="display: none; margin-top: 0;">
           <label for="records-staff-select">選擇員工</label>
           <select id="records-staff-select" data-change="fetchClockRecords"></select>
@@ -145,11 +145,15 @@
         </div>
         <div id="records-summary" class="records-summary"></div>
         <div id="records-list">查詢中...</div>
+        <!-- 放得下就同一行，放不下就各自一行 -->
+        <div class="submit-bar submit-bar-wrap">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+          <button id="records-export-btn" class="btn-clock btn-teal" data-click="exportClockRecords" disabled>📥 匯出此月報表（Excel）</button>
+        </div>
       </div>
 
       <!-- 請假表單 -->
       <div id="leave-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
         <h4 style="margin-top:0;">請假申請</h4>
         <div class="form-group">
           <label for="leave-mode">請假範圍</label>
@@ -189,13 +193,13 @@
           <textarea id="leave-reason" placeholder="請輸入請假原因"></textarea>
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
           <button class="btn-clock btn-blue" data-click="submitLeave">送出請假申請</button>
         </div>
       </div>
 
       <!-- 加班申請表單 -->
       <div id="overtime-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
         <h4 style="margin-top:0;">加班申請</h4>
         <div class="form-group">
           <label for="overtime-date">加班日期</label>
@@ -222,20 +226,22 @@
           <textarea id="overtime-reason" placeholder="例如：協助備料、請假代班"></textarea>
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
           <button class="btn-clock btn-teal" data-click="submitOvertime">送出加班申請</button>
         </div>
       </div>
 
       <!-- 特休視圖 -->
-      <div id="annual-leave-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="annual-leave-view" class="sub-card has-submit-bar" style="display: none;">
         <h4>我的特休</h4>
         <p id="annual-leave-result">查詢中...</p>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div> 
 
       <!-- 薪資表視圖 -->
-      <div id="salary-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="salary-view" class="sub-card has-submit-bar" style="display: none;">
         <div class="form-group" id="salary-staff-group" style="display: none; margin-bottom: 15px;">
           <label for="salary-staff-select">選擇員工</label>
           <select id="salary-staff-select" data-change="fetchSalaryData"></select>
@@ -245,27 +251,31 @@
           <select id="salary-month-select" data-change="fetchSalaryData"></select>
         </div>
         <div id="salary-result">查詢中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>
           
       <!-- 主管審核視圖 -->
-      <div id="leave-review-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showStaffMenu">返回員工專區</button>
+      <div id="leave-review-view" class="sub-card has-submit-bar" style="display: none;">
         <div id="leave-review-list">讀取中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showStaffMenu">返回員工專區</button>
+        </div>
       </div>  
 
       <!-- 買菜金記帳視圖：每個區塊是一筆（分類、金額、備註），可新增、刪除，一次送出 -->
       <div id="petty-cash-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
         <div id="pc-rows"></div>
         <button type="button" class="pc-add-row" data-click="addPettyCashRow">＋新增輸入</button>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
           <button id="pc-submit" class="btn-clock btn-blue" data-click="submitPettyCash">確認送出</button>
         </div>
       </div>
 
       <!-- 買菜金報告視圖（店長）：選日期，列出當天每一筆，可編輯、刪除 -->
-      <div id="petty-report-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
+      <div id="petty-report-view" class="sub-card has-submit-bar" style="display: none;">
         <div class="form-group" style="margin-top: 0;">
           <label for="pr-date-select">選擇日期</label>
           <div class="pr-date-row">
@@ -276,22 +286,26 @@
         <div id="pr-summary" class="pr-summary"></div>
         <div class="pr-head"><span>分類</span><span>金額</span><span>備註</span><span></span></div>
         <div id="pr-list">查詢中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
+        </div>
       </div>
 
       <!-- 點單統計視圖（所有人）：選日期，看那一天每個品項的數量（見 order-stats.js） -->
-      <div id="order-stats-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
+      <div id="order-stats-view" class="sub-card has-submit-bar" style="display: none;">
         <div class="form-group" style="margin-top: 0;">
           <label for="os-date">選擇日期</label>
           <input id="os-date" type="date" data-change="fetchOrderStats">
         </div>
         <div class="or-head"><span>品項</span><span>數量</span><span>金額</span></div>
         <div id="os-list">查詢中...</div>
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
+        </div>
       </div>
 
       <!-- 點單紀錄視圖（店長）：選日期、訂單類型，輸入每個品項的數量後送出一張訂單（見 order-entry.js） -->
       <div id="order-entry-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
         <div id="oe-status" class="records-empty">讀取中...</div>
         <div id="oe-form" style="display: none;">
           <div class="form-group" style="margin-top: 0;">
@@ -302,18 +316,23 @@
             <label>訂單類型</label>
             <div id="oe-types" class="or-types"></div>
           </div>
-          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「送出紀錄」先暫存這張訂單（2 小時），按「全部保存」才會寫進資料表。</div>
+          <div class="or-entry-hint">點品項名稱 +1、按「−」減 1，也可以直接輸入數字；時價品項要填單價。按「暫存」先把這張訂單存在手機（2 小時），按「全部送出」才會寫進資料表。</div>
           <div id="oe-rows"></div>
           <div class="or-entry-total"><span>合計</span><span id="oe-total">$0</span></div>
           <div id="oe-drafts" class="or-drafts" style="display: none;"></div>
-          <div class="or-entry-bar">
+        </div>
+        <!-- 第一行：輸入清除｜暫存｜全部送出（表單讀好之後才出現，見 order-entry.js setOrderEntryFormVisible）
+             第二行：返回首頁（一直都在） -->
+        <div class="or-entry-bar">
+          <div id="oe-actions" style="display: none;">
             <div id="oe-flash" class="or-flash" style="display: none;" role="status"></div>
             <div class="or-entry-bar-row">
               <button id="oe-clear" class="btn-clock or-clear-btn" data-click="clearOrderEntries">輸入清除</button>
-              <button id="oe-submit" class="btn-clock btn-blue" data-click="submitOrderRecords">送出紀錄</button>
+              <button id="oe-submit" class="btn-clock or-draft-btn" data-click="submitOrderRecords">暫存</button>
+              <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部送出</button>
             </div>
-            <button id="oe-save-all" class="btn-clock btn-on" data-click="saveAllOrderRecords" disabled>全部保存</button>
           </div>
+          <button class="btn-clock btn-gray or-home-btn" data-click="showHomeMenu">返回首頁</button>
         </div>
       </div>
 
@@ -362,7 +381,6 @@
 
       <!-- 每日銷售紀錄視圖 -->
       <div id="sales-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
         <div id="sales-date-group" class="form-group sales-date-group">
           <label for="sales-date">登記日期（事後補登請選過去的日期）</label>
           <input id="sales-date" type="date" data-change="onSalesDateChange">
@@ -394,14 +412,14 @@
           <input id="sales-expense" type="number" placeholder="無支出可不填">
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
           <button class="btn-clock btn-blue" data-click="submitSales">確認送出</button>
         </div>
       </div>
 
       <!-- 設備清潔紀錄視圖 -->
       <div id="clean-form" class="sub-card has-submit-bar" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
-        <button class="btn-clock btn-teal" data-click="fetchLastCleanRecords">📋 查詢各設備上次清潔日期</button>
+        <button class="btn-clock btn-teal btn-top" data-click="fetchLastCleanRecords">📋 查詢各設備上次清潔日期</button>
 
         <!-- 上次清潔資訊卡片 -->
         <div id="clean-history-box" class="summary-card" style="display: none; margin-top: 8px; background-color: #f8f9fa; border-color: #ced4da; color: #333;">
@@ -423,13 +441,13 @@
           <input id="clean-note" type="text" placeholder="例：異常說明或備註">
         </div>
         <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
           <button class="btn-clock btn-blue" data-click="submitClean">確認登記清潔</button>
         </div>
       </div>
 
       <!-- 工作守則視圖 -->
-      <div id="rules-view" class="sub-card" style="display: none;">
-        <button class="btn-clock btn-gray btn-top" data-click="showHomeMenu">返回首頁</button>
+      <div id="rules-view" class="sub-card has-submit-bar" style="display: none;">
         <h4 style="margin-top:0; margin-bottom:15px;">知味店務工作手則 (SOP)</h4>
 
         <div class="rule-item">
@@ -592,6 +610,9 @@
           </div>
         </div>
 
+        <div class="submit-bar">
+          <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
+        </div>
       </div>
       
       <!-- 結果提示卡片 -->
@@ -613,7 +634,7 @@
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
   <script src="js/order-stats.js?v=20261219-date-calendar"></script>
-  <script src="js/order-entry.js?v=20261220-order-tweaks"></script>
+  <script src="js/order-entry.js?v=20261220-home-bar5"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
   <script src="js/sales.js?v=20261212-stay-on-page"></script>
   <script src="js/clean.js?v=20261212-stay-on-page"></script>
