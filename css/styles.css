@@ -279,6 +279,30 @@ body {
 }
 .or-entry-total { display: flex; justify-content: space-between; margin-top: 10px; padding: 10px; background: #fff0f6; border-radius: 8px; font-size: 16px; font-weight: 700; }
 .or-item-btn:active { background: #d0ebff; }
+.or-name-input {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px;
+  border: 1px solid #a5d8ff; border-radius: 8px; background: #fff; color: #212529;
+  font-size: 16px; font-weight: 600; font-family: inherit;
+}
+.or-name-input::placeholder { color: #1864ab; font-weight: 600; opacity: 0.7; }
+/* 送出紀錄／輸入清除／全部保存：固定在畫面下方；下面留空間，最後幾個品項才不會被擋住 */
+#order-entry-view { margin-bottom: 150px; }
+.or-entry-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  max-width: 500px; margin: 0 auto; padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97); border-top: 1px solid #dee2e6;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); border-radius: 12px 12px 0 0;
+}
+.or-entry-bar .btn-clock { margin: 0; padding: 12px; }
+.or-entry-bar-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.or-flash { margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; background: #ebfbee; color: #2b8a3e; font-size: 14px; font-weight: 600; text-align: left; }
+.or-drafts { margin-top: 12px; border: 1px solid #ffe066; border-radius: 10px; background: #fff9db; overflow: hidden; text-align: left; }
+.or-drafts-head { display: flex; justify-content: space-between; padding: 8px 10px; background: #ffec99; font-weight: 700; font-size: 14px; color: #5c3c00; }
+.or-draft { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-top: 1px solid #ffe8a1; }
+.or-draft-main { flex: 1; min-width: 0; }
+.or-draft-title { font-size: 14px; color: #212529; }
+.or-draft-items { font-size: 12px; color: #6c757d; margin-top: 2px; word-break: break-all; }
+.or-draft-delete { flex-shrink: 0; padding: 6px 10px; border: 1px solid #ffa8a8; border-radius: 8px; background: #fff; color: #e03131; font-size: 13px; font-family: inherit; cursor: pointer; }
 .or-qty {
   display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 4px;
   border: 1px solid #ced4da; border-radius: 8px; font-size: 16px; font-family: inherit;
