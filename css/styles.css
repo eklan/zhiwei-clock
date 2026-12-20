@@ -334,11 +334,12 @@ body {
   .os-filter-long { display: none; }
   .os-filter-short { display: inline; }
 }
-.os-counts { margin: 0 0 12px; padding: 6px 10px; background: #f8f9fa; border-radius: 8px; }
+.os-counts { margin: 0 0 12px; padding: 6px 4px; background: #f8f9fa; border-radius: 8px; }
 .os-count-line { padding: 4px 0; font-size: 20px; font-weight: 700; color: #212529; text-align: center; }
-.os-count-types { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 2px 10px; padding: 4px 0; font-size: 15px; font-weight: 600; color: #495057; }
-.os-count-types span { white-space: nowrap; }
-.os-count-line.is-total { margin-top: 4px; padding-top: 6px; border-top: 1px solid #dee2e6; font-size: 22px; color: #a61e4d; }
+.os-count-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 0; font-size: min(14px, 3.5vw); font-weight: 600; color: #495057; }
+.os-count-types span { padding: 0 1px; white-space: nowrap; text-align: center; }
+.os-count-types span + span { border-left: 1px solid #ced4da; } /* 類型之間的分隔線 */
+.os-count-all { margin-top: 4px; padding: 6px 6px 0; border-top: 1px solid #dee2e6; font-size: 15px; font-weight: 700; color: #a61e4d; text-align: left; }
 .os-sort {
   display: inline-flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 0; border: none; background: none;
   color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; white-space: nowrap;
