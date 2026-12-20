@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-order-edit-confirm4">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-stats-filter">
 </head>
 <body>
 
@@ -297,9 +297,20 @@
           <label for="os-date">選擇日期</label>
           <input id="os-date" type="date" data-change="fetchOrderStats">
         </div>
-        <!-- 外送／外帶／內用／自取各幾單（有資料才顯示，見 order-stats.js） -->
-        <div id="os-types" class="or-sum os-types" style="display: none;"></div>
-        <div class="or-head"><span>品項</span><span>數量</span><span>金額</span></div>
+        <!-- 篩選：全部／外帶／外送／內用／自取（太窄時變成 全帶送內取 圓形按鈕，見 styles.css） -->
+        <div id="os-filters" class="os-filters" role="group" aria-label="點單類型">
+          <button type="button" class="os-filter-btn is-selected" data-click="selectOrderStatsType" data-arg="ALL" aria-pressed="true"><span class="os-filter-long">全部</span><span class="os-filter-short" aria-hidden="true">全</span></button>
+          <button type="button" class="os-filter-btn" data-click="selectOrderStatsType" data-arg="S2" aria-pressed="false"><span class="os-filter-long">外帶</span><span class="os-filter-short" aria-hidden="true">帶</span></button>
+          <button type="button" class="os-filter-btn" data-click="selectOrderStatsType" data-arg="S1" aria-pressed="false"><span class="os-filter-long">外送</span><span class="os-filter-short" aria-hidden="true">送</span></button>
+          <button type="button" class="os-filter-btn" data-click="selectOrderStatsType" data-arg="S3" aria-pressed="false"><span class="os-filter-long">內用</span><span class="os-filter-short" aria-hidden="true">內</span></button>
+          <button type="button" class="os-filter-btn" data-click="selectOrderStatsType" data-arg="S4" aria-pressed="false"><span class="os-filter-long">自取</span><span class="os-filter-short" aria-hidden="true">取</span></button>
+        </div>
+        <!-- 該類型幾筆；全部時四種類型各一行＋總筆數（有資料才顯示，見 order-stats.js） -->
+        <div id="os-counts" class="os-counts" style="display: none;"></div>
+        <div class="or-head"><span>品項</span>
+          <button type="button" class="os-sort" data-click="sortOrderStats" data-arg="count" data-name="數量">數量<span class="os-sort-icon" aria-hidden="true">⇅</span></button>
+          <button type="button" class="os-sort" data-click="sortOrderStats" data-arg="amount" data-name="金額">金額<span class="os-sort-icon" aria-hidden="true">⇅</span></button>
+        </div>
         <div id="os-list">查詢中...</div>
         <div class="submit-bar">
           <button class="btn-clock btn-gray" data-click="showHomeMenu">返回首頁</button>
@@ -665,7 +676,7 @@
   <script src="js/salary.js?v=20261212-staff"></script>
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
-  <script src="js/order-stats.js?v=20261220-order-edit"></script>
+  <script src="js/order-stats.js?v=20261220-stats-filter"></script>
   <script src="js/order-entry.js?v=20261220-order-edit-confirm5"></script>
   <script src="js/order-modify.js?v=20261220-order-edit-confirm4"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
@@ -674,7 +685,7 @@
   <script src="js/export_xlsx.js?v=20261212-records"></script>
   <script src="js/records.js?v=20261212-pc-export"></script>
   <script src="js/rules.js?v=20261211-csp"></script>
-  <script src="js/events.js?v=20261220-order-edit-confirm"></script>
+  <script src="js/events.js?v=20261220-stats-filter"></script>
   <script src="js/main.js?v=20261212-records"></script>
 </body>
 </html>

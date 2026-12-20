@@ -319,8 +319,31 @@ body {
 /* 點單紀錄：日期右邊「修改本日點單」 */
 .or-date-row input[type="date"] { flex: 1; min-width: 0; }
 .or-modify-btn { background: #ff922b; }
-/* 點單統計：日期下面的訂單類型 */
-.os-types { margin: 0 0 12px; }
+/* 點單統計：日期下面的篩選按鈕、筆數、可排序的標題 */
+.os-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+.os-filter-btn {
+  min-width: 0; padding: 10px 0; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #495057;
+  font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.os-filter-btn.is-selected { background: #ffdeeb; border-color: #f783ac; color: #a61e4d; } /* 和點單紀錄的類型按鈕同一個粉色 */
+.os-filter-short { display: none; }
+/* 太窄放不下兩個字時：改成「全帶送內取」圓形按鈕 */
+@media (max-width: 300px) {
+  .os-filters { display: flex; justify-content: space-between; }
+  .os-filter-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 16px; }
+  .os-filter-long { display: none; }
+  .os-filter-short { display: inline; }
+}
+.os-counts { margin: 0 0 12px; padding: 6px 10px; background: #f8f9fa; border-radius: 8px; }
+.os-count-line { padding: 4px 0; font-size: 20px; font-weight: 700; color: #212529; text-align: center; }
+.os-count-line.is-total { margin-top: 4px; padding-top: 8px; border-top: 1px solid #dee2e6; font-size: 22px; color: #a61e4d; }
+.os-sort {
+  display: inline-flex; justify-content: flex-end; align-items: center; gap: 2px; padding: 0; border: none; background: none;
+  color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.os-sort-icon { font-size: 11px; color: #adb5bd; }
+.os-sort.is-active { color: #a61e4d; }
+.os-sort.is-active .os-sort-icon { color: #a61e4d; }
 /* 修改點單：每張「垃圾桶｜訂單資訊｜筆」，按筆後下面多一塊修改欄 */
 .om-title { font-size: 17px; font-weight: 700; text-align: left; margin-bottom: 8px; }
 .om-head { display: flex; justify-content: space-between; padding: 8px 10px; background: #f1f3f5; border-radius: 8px 8px 0 0; font-weight: 700; font-size: 14px; }
