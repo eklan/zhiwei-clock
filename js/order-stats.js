@@ -1,4 +1,4 @@
-// 點單統計：所有人都看得到。上方用日曆選日期（只到今天），下面五個篩選按鈕（全部／外帶／外送／內用／自取），
+// 點單統計：所有人都看得到。上方用下拉選單選日期（只列有資料的日期，剛打開時是最近有資料的那天），下面五個篩選按鈕（全部／外帶／外送／內用／自取），
 // 按鈕下面一行大字顯示該類型幾筆（全部時四種類型排一行（分隔線隔開，排不下就一行一種），總筆數在右下角），接著列出那一天（該類型）每個品項的
 // 數量和金額（「點單詳細紀錄」依 item_name 加總）、便當總數（item_id 6～23、36）、羹類總數（item_id 1～4）的
 // 數量和金額，最後一列是總金額。點「數量」「金額」標題可以排序：由高到低 → 由低到高 → 原本順序（item_id）。
@@ -23,30 +23,45 @@ function showOrderStats() {
   document.getElementById("order-stats-view").style.display = "block";
   document.getElementById("page-subtitle").innerText = "點單統計";
   renderOrderStatsControls();
-  fetchOrderStats();
+  fetchOrderStats(true);
 }
 
-async function fetchOrderStats() {
-  const date = document.getElementById("os-date").value;
+// latest：剛打開時不帶日期，請後台查最近有資料的那天（今天有資料就是今天）
+async function fetchOrderStats(latest) {
+  const select = document.getElementById("os-date");
+  const date = latest === true ? "" : select.value;
   const seq = ++osRequestSeq;
   osData = null;
   showOrderStatsCounts(null);
   document.getElementById("os-list").innerText = "查詢中...";
 
   try {
-    const result = await fetchOrderRecordsData(date);
+    const result = await fetchOrderRecordsData(date, latest === true);
     if (seq !== osRequestSeq) return;
     if (result.error) {
       document.getElementById("os-list").innerText = result.error;
       return;
     }
-    setDateInput(document.getElementById("os-date"), result.data.date);
+    fillOrderStatsDates(result.data);
     osData = result.data;
     renderOrderStats();
   } catch (error) {
     if (seq !== osRequestSeq) return;
     document.getElementById("os-list").innerText = "查詢失敗：" + error.message;
   }
+}
+
+// 日期下拉選單：只列有資料的日期（新的在前），顯示成「2026/12/12 (六)」。
+// 舊後台沒有 dataDates 時用 dates（多一個今天）
+function fillOrderStatsDates(data) {
+  const select = document.getElementById("os-date");
+  const dates = Array.isArray(data.dataDates) ? data.dataDates : data.dates;
+  const options = dates.length
+    ? dates.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(prDayLabel(d))}</option>`).join("")
+    : `<option value="${escapeHtml(data.date)}">沒有點單紀錄</option>`;
+  if (select.innerHTML !== options) select.innerHTML = options;
+  select.disabled = !dates.length;
+  select.value = data.date;
 }
 
 function selectOrderStatsType(code) {
@@ -163,10 +178,11 @@ function renderOrderStats() {
 
 // ---------- 點單統計、點單紀錄共用
 
-// 查某一天的點單資料（沒帶日期就是今天）。回傳 { data } 或 { error: 要顯示的說明 }
-async function fetchOrderRecordsData(date) {
+// 查某一天的點單資料（沒帶日期就是今天；latest 時今天沒資料改查最近有資料的那天）。
+// 回傳 { data } 或 { error: 要顯示的說明 }
+async function fetchOrderRecordsData(date, latest) {
   const url = gasUrl + "?action=orderRecords&userId=" + encodeURIComponent(userId) +
-    (date ? "&date=" + encodeURIComponent(date) : "");
+    (date ? "&date=" + encodeURIComponent(date) : (latest ? "&latest=1" : ""));
   const response = await gasFetch(url);
   const result = await response.json();
   if (!result.success) {

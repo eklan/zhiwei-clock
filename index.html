@@ -291,11 +291,11 @@
         </div>
       </div>
 
-      <!-- 點單統計視圖（所有人）：選日期，看那一天每個品項的數量（見 order-stats.js） -->
+      <!-- 點單統計視圖（所有人）：下拉選單選日期（只列有資料的日期），看那一天每個品項的數量（見 order-stats.js） -->
       <div id="order-stats-view" class="sub-card has-submit-bar" style="display: none;">
         <div class="form-group" style="margin-top: 0;">
           <label for="os-date">選擇日期</label>
-          <input id="os-date" type="date" data-change="fetchOrderStats">
+          <select id="os-date" data-change="fetchOrderStats"></select>
         </div>
         <!-- 篩選：全部／外帶／外送／內用／自取（太窄時變成 全帶送內取 圓形按鈕，見 styles.css） -->
         <div id="os-filters" class="os-filters" role="group" aria-label="點單類型">
@@ -676,7 +676,7 @@
   <script src="js/salary.js?v=20261212-staff"></script>
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
-  <script src="js/order-stats.js?v=20261220-stats-filter6"></script>
+  <script src="js/order-stats.js?v=20261220-stats-dates"></script>
   <script src="js/order-entry.js?v=20261220-order-edit-confirm5"></script>
   <script src="js/order-modify.js?v=20261220-order-edit-confirm4"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
