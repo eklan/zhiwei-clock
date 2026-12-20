@@ -1,5 +1,5 @@
 // 點單統計：所有人都看得到。上方用日曆選日期（只到今天），下面五個篩選按鈕（全部／外帶／外送／內用／自取），
-// 按鈕下面一行大字顯示該類型幾筆（全部時四種類型各一行，再一行總筆數），接著列出那一天（該類型）每個品項的
+// 按鈕下面一行大字顯示該類型幾筆（全部時四種類型小字排一行，再一行大字總筆數），接著列出那一天（該類型）每個品項的
 // 數量和金額（「點單詳細紀錄」依 item_name 加總）、總便當數（item_id 6～23、36）、總羹數（item_id 1～4）的
 // 數量和金額，最後一列是總金額。點「數量」「金額」標題可以排序：由高到低 → 由低到高 → 原本順序（item_id）。
 // 店長輸入數量在另一個功能「點單紀錄」（order-entry.js）。計算都在後台（orders.gs），這裡只負責畫面。
@@ -81,7 +81,7 @@ function renderOrderStatsControls() {
   });
 }
 
-// 按鈕和列表之間的筆數：選一種類型時一行；全部時四種類型各一行，再一行總筆數。null 時藏起來
+// 按鈕和列表之間的筆數：選一種類型時大字一行；全部時四種類型小字排一行，再一行大字總筆數。null 時藏起來
 function showOrderStatsCounts(data) {
   const box = document.getElementById("os-counts");
   if (!box) return;
@@ -96,7 +96,10 @@ function showOrderStatsCounts(data) {
   if (osFilter === "ALL") {
     const types = OS_FILTERS.filter(f => f.code !== "ALL").map(f => typeOf(f.code)).filter(Boolean);
     const total = types.reduce((sum, t) => sum + Number(t.count || 0), 0);
-    box.innerHTML = types.map(t => line(t.label, t.count)).join("") + line("總筆數", total, "is-total");
+    // 四種類型小字排同一行，總筆數才放大置中
+    box.innerHTML = '<div class="os-count-types">' +
+      types.map(t => `<span>${escapeHtml(t.label)} ${Number(t.count).toLocaleString()} 筆</span>`).join("") +
+      "</div>" + line("總筆數", total, "is-total");
   } else {
     const type = typeOf(osFilter);
     box.innerHTML = line(type ? type.label : "", type ? type.count : 0);
