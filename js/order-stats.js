@@ -1,5 +1,5 @@
 // 點單統計：所有人都看得到。上方用日曆選日期（只到今天），下面五個篩選按鈕（全部／外帶／外送／內用／自取），
-// 按鈕下面一行大字顯示該類型幾筆（全部時四種類型排一行（分隔線隔開），總筆數在左下角），接著列出那一天（該類型）每個品項的
+// 按鈕下面一行大字顯示該類型幾筆（全部時四種類型排一行（分隔線隔開，排不下就一行一種），總筆數在右下角），接著列出那一天（該類型）每個品項的
 // 數量和金額（「點單詳細紀錄」依 item_name 加總）、總便當數（item_id 6～23、36）、總羹數（item_id 1～4）的
 // 數量和金額，最後一列是總金額。點「數量」「金額」標題可以排序：由高到低 → 由低到高 → 原本順序（item_id）。
 // 店長輸入數量在另一個功能「點單紀錄」（order-entry.js）。計算都在後台（orders.gs），這裡只負責畫面。
@@ -81,7 +81,9 @@ function renderOrderStatsControls() {
   });
 }
 
-// 按鈕和列表之間的筆數：選一種類型時大字一行；全部時四種類型排一行（分隔線隔開），總筆數在左下角。null 時藏起來
+// 按鈕和列表之間的筆數。選一種類型時大字一行。
+// 全部時四種類型排同一行、中間用分隔線隔開；手機太窄排不下（字會擠出格子）時改成每種類型大字一行。
+// 總筆數都放右下角（一般字）。data 是 null 時藏起來
 function showOrderStatsCounts(data) {
   const box = document.getElementById("os-counts");
   if (!box) return;
@@ -90,22 +92,36 @@ function showOrderStatsCounts(data) {
     box.style.display = "none";
     return;
   }
-  const line = (label, count, extraClass = "") =>
-    `<div class="os-count-line ${extraClass}">${escapeHtml(label)} ${Number(count).toLocaleString()} 筆</div>`;
+  const text = (label, count) => `${escapeHtml(label)} ${Number(count).toLocaleString()} 筆`;
+  const line = (label, count) => `<div class="os-count-line">${text(label, count)}</div>`;
   const typeOf = code => data.orderTypes.find(t => t.code === code);
-  if (osFilter === "ALL") {
-    const types = OS_FILTERS.filter(f => f.code !== "ALL").map(f => typeOf(f.code)).filter(Boolean);
-    const total = types.reduce((sum, t) => sum + Number(t.count || 0), 0);
-    // 四種類型排同一行、中間用分隔線隔開，總筆數放左下角（都不加大）
-    box.innerHTML = '<div class="os-count-types">' +
-      types.map(t => `<span>${escapeHtml(t.label)} ${Number(t.count).toLocaleString()} 筆</span>`).join("") +
-      "</div>" + `<div class="os-count-all">總筆數 ${total.toLocaleString()} 筆</div>`;
-  } else {
+  if (osFilter !== "ALL") {
     const type = typeOf(osFilter);
     box.innerHTML = line(type ? type.label : "", type ? type.count : 0);
+    box.style.display = "block";
+    return;
   }
+
+  const types = OS_FILTERS.filter(f => f.code !== "ALL").map(f => typeOf(f.code)).filter(Boolean);
+  const total = types.reduce((sum, t) => sum + Number(t.count || 0), 0);
+  const totalLine = `<div class="os-count-all">${text("總筆數", total)}</div>`;
+  box.innerHTML = '<div class="os-count-types">' +
+    types.map(t => `<span>${text(t.label, t.count)}</span>`).join("") + "</div>" + totalLine;
   box.style.display = "block";
+  // 畫上去之後才量得到寬度：有一格擠不下就換成一行一種
+  const overflow = [...box.querySelectorAll(".os-count-types span")].some(span => span.scrollWidth > span.clientWidth);
+  if (overflow) box.innerHTML = types.map(t => line(t.label, t.count)).join("") + totalLine;
 }
+
+// 手機轉橫／直時，重新判斷四種類型排不排得下一行
+let osResizeTimer = null;
+window.addEventListener("resize", function () {
+  clearTimeout(osResizeTimer);
+  osResizeTimer = setTimeout(function () {
+    const view = document.getElementById("order-stats-view");
+    if (osData && view && view.style.display !== "none") showOrderStatsCounts(osData);
+  }, 150);
+});
 
 function renderOrderStats() {
   const data = osData;

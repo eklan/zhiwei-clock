@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>知味員工系統</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261220-stats-filter5">
+  <link rel="stylesheet" href="css/styles.css?v=20261220-stats-filter6">
 </head>
 <body>
 
@@ -305,7 +305,7 @@
           <button type="button" class="os-filter-btn" data-click="selectOrderStatsType" data-arg="S3" aria-pressed="false"><span class="os-filter-long">內用</span><span class="os-filter-short" aria-hidden="true">內</span></button>
           <button type="button" class="os-filter-btn" data-click="selectOrderStatsType" data-arg="S4" aria-pressed="false"><span class="os-filter-long">自取</span><span class="os-filter-short" aria-hidden="true">取</span></button>
         </div>
-        <!-- 該類型幾筆；全部時四種類型排一行（分隔線隔開）＋左下角總筆數（有資料才顯示，見 order-stats.js） -->
+        <!-- 該類型幾筆；全部時四種類型排一行（分隔線隔開，排不下就一行一種）＋右下角總筆數（有資料才顯示，見 order-stats.js） -->
         <div id="os-counts" class="os-counts" style="display: none;"></div>
         <div class="or-head"><span>品項</span>
           <button type="button" class="os-sort" data-click="sortOrderStats" data-arg="count" data-name="數量">數量<span class="os-sort-icon" aria-hidden="true">⇅</span></button>
@@ -676,7 +676,7 @@
   <script src="js/salary.js?v=20261212-staff"></script>
   <script src="js/petty-cash.js?v=20261212-pc-report"></script>
   <script src="js/petty-report.js?v=20261212-pc-balance"></script>
-  <script src="js/order-stats.js?v=20261220-stats-filter5"></script>
+  <script src="js/order-stats.js?v=20261220-stats-filter6"></script>
   <script src="js/order-entry.js?v=20261220-order-edit-confirm5"></script>
   <script src="js/order-modify.js?v=20261220-order-edit-confirm4"></script>
   <script src="js/role.js?v=20261219-order-entry-v2"></script>
@@ -685,7 +685,7 @@
   <script src="js/export_xlsx.js?v=20261212-records"></script>
   <script src="js/records.js?v=20261212-pc-export"></script>
   <script src="js/rules.js?v=20261211-csp"></script>
-  <script src="js/events.js?v=20261220-stats-filter5"></script>
+  <script src="js/events.js?v=20261220-stats-filter6"></script>
   <script src="js/main.js?v=20261212-records"></script>
 </body>
 </html>
